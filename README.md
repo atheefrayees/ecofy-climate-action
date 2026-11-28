@@ -29,6 +29,36 @@ undergraduates at the Informatics Institute of Technology
   - Sustainable transportation
   - Renewable energy
 
+## Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Interactive Climate Gallery
+
+![Interactive Climate Gallery](screenshots/gallery.png)
+
+### Action Impact Simulator
+
+![Action Impact Simulator](screenshots/action-impact-simulator.png)
+
+### Feedback
+
+![Feedback](screenshots/feedback.png)
+
+### User Profile
+
+![User Profile](screenshots/user-profile.png)
+
+### Sitemap
+
+![Sitemap](screenshots/sitemap.png)
+
+### More-info
+
+![More-info](screenshots/more-info.png)
+
 ## Technologies Used
 
 ![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
@@ -55,6 +85,7 @@ I contributed to:
     ├── assets/       # Images and visual resources
     ├── css/          # Shared stylesheet
     ├── website/      # HTML pages and embedded JavaScript
+    ├── screenshots/  # Images for Github
     └── README.md     # Project documentation
 
 ## Getting Started
