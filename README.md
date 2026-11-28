@@ -15,6 +15,8 @@ The project was developed by a team of four Computer Science
 undergraduates at the Informatics Institute of Technology
 (IIT), pursuing degrees from the University of Westminster.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge&logo=github)](https://atheefrayees.github.io/ecofy-climate-action/)
+
 ## Features
 
 - Climate change awareness and educational content
