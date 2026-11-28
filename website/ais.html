@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Simulator</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+        <style>
+            main {
+                background-color: inherit !important;
+            }
+            body {
+                background-color: #1e401e; /* default state */
+                transition: background 0.5s ease, background-color 0.5s ease;
+            }
+            /* ai page background */
+            .ai-header{
+            background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/AI.png");
+            }
+            /* ====== Embedded CSS for AIS ====== */
+            .sim-title {
+                text-align: center;
+                margin: 20px 0;
+                font-size: 2rem;
+                color: yellow;
+            }
+
+            .card-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+                gap: 20px;
+                padding: 20px;
+                margin: 0 20px 0 20px;
+            }
+
+            .action-card {
+                border: 2px solid #ccc;
+                border-radius: 8px;
+                padding: 15px;
+                text-align: center;
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.6);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .action-card:hover {
+                transform: translateY(-3px) scale(1.03);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            }
+
+            .action-card.selected {
+                box-shadow: 0 0 5px 5px yellow;
+                border-color: #f1c40f;
+            }
+
+            .card-img {
+                width: 100%;
+                height: 150px;
+                object-fit: cover;
+                border-radius: 6px;
+                margin-bottom: 10px;
+            }
+
+            .points {
+                font-weight: bold;
+                color: #34495e;
+            }
+
+            .feedback {
+                text-align: center;
+                margin: 30px 0;
+                font-size: 1.2rem;
+            }
+
+            .feedback-text {
+                margin: 8px 0;
+            }
+
+            #reset-btn {
+                margin-top: 15px;
+                padding: 10px 20px;
+                background-color: #e74c3c;
+                color: #fff;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            #reset-btn:hover {
+                background-color: #c0392b;
+            }
+
+            /* Background impact levels */
+             body.low-impact {
+                background: url("../assets/low-impact.png") no-repeat center center fixed;
+                background-size: cover; 
+            }
+             body.medium-impact {
+                background: url("../assets/medium-impact.png") no-repeat center center fixed;
+                background-size: cover;
+            } 
+             body.high-impact {
+                background: url("../assets/high-impact.png") no-repeat center center fixed;
+                background-size: cover;
+            }
+            .feedback-card {
+                width: 90%;
+                max-width: 1100px;
+                margin: 30px auto;
+                padding: 25px;
+
+                background: rgba(255, 255, 255, 0.7);
+                border-radius: 12px;
+                border: 2px solid rgba(255,255,255,0.3);
+
+                box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+                backdrop-filter: blur(10px);
+            }
+        </style>
+    </head>
+    <body>
+        <section class="header ai-header">
+            <nav>
+                <h2 class="logo-title">Climate Action</h2>
+                <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html" class="active">AI Simulator</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html">User Profile</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!--SVG DESIGN-->
+            <div class="custom-shape-divider-bottom">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+
+            <!-- Main introduction text area -->
+            <div class="text">
+                <!-- Main heading -->
+                <h1 class="h1-colored">Action Impact Simulator: Making Choices for a Greener Future</h1>
+                <p class="para-colored">The Action Impact Simulator helps you explore how everyday decisions contribute to climate action. 
+                    By selecting practical steps, you can see the total impact of your choices. 
+                    This interactive tool encourages reflection on personal responsibility and shows how small actions combine to create meaningful change for a sustainable future.</p>
+                <!-- Button link -->
+                <a href="#action" class="button">Learn more</a> 
+            </div>
+
+        </section>
+
+        <main id="action">
+            <br>
+            <h2 class="sim-title" id="link-to-ais">Pick Your Actions</h2>
+            <div class="card-container">
+                <!-- Action Card 1 -->
+                <div class="action-card" data-points="3">
+                    <img src="../assets/Recycling.jpg" alt="Recycle and Reuse" class="card-img">
+                    <h3>Recycle and Reuse</h3>
+                    <p>Reduce waste by recycling materials and reusing items at home.</p>
+                    <p class="points">Impact Points: 3</p>
+                </div>
+
+                <!-- Action Card 2 -->
+                <div class="action-card" data-points="2">
+                    <img src="../assets/reduce_food_waste.jpg" alt="Reduce Food Waste" class="card-img">
+                    <h3>Reduce Food Waste</h3>
+                    <p>Plan meals and store food properly to avoid unnecessary waste.</p>
+                    <p class="points">Impact Points: 2</p>
+                </div>
+
+                <!-- Action Card 3 -->
+                <div class="action-card" data-points="4">
+                    <img src="../assets/tree-workshop.webp" alt="Tree Planting Campaign" class="card-img">
+                    <h3>Participate in Tree Planting</h3>
+                    <p>Join community campaigns to plant trees and restore green cover.</p>
+                    <p class="points">Impact Points: 4</p>
+                </div>
+
+                <!-- Action Card 4 -->
+                <div class="action-card" data-points="2">
+                    <img src="../assets/public_transport.png" alt="Use Public Transport" class="card-img">
+                    <h3>Use Public Transport</h3>
+                    <p>Reduce emissions by choosing buses or trains instead of private vehicles.</p>
+                    <p class="points">Impact Points: 2</p>
+                </div>
+
+                <!-- Action Card 5 -->
+                <div class="action-card" data-points="3">
+                    <img src="../assets/renewable_energy_solar.jpg" alt="Switch to Renewable Energy" class="card-img">
+                    <h3>Switch to Renewable Energy</h3>
+                    <p>Adopt solar or wind energy sources at home or work.</p>
+                    <p class="points">Impact Points: 3</p>
+                </div>
+
+                <!-- Action Card 6 -->
+                <div class="action-card" data-points="1">
+                    <img src="../assets/educate_others.jpeg" alt="Educate Others" class="card-img">
+                    <h3>Educate Others</h3>
+                    <p>Spread awareness about climate action among peers and community.</p>
+                    <p class="points">Impact Points: 1</p>
+                </div>
+            </div>
+
+            <!-- Feedback Section -->
+            <div class="feedback-card">
+                <div class="feedback">
+                    <p class="feedback-text">Selected Actions: <span id="selected-count">0</span></p>
+                    <p class="feedback-text">Total Impact Score: <span id="impact-score">0</span></p>
+                    <p id="impact-level" class="feedback-text">Choose actions to see your impact level.</p>
+                    <button id="reset-btn">Reset</button>
+                </div>
+            </div>
+            <br>
+        </main>
+
+
+
+        <!--FOOTER-->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h3>About Climate Action</h3>
+                    <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html" class="textcolor">Home</a></li>
+                        <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                        <li><a href="#" class="textcolor">AI Simulator</a></li>
+                        <li><a href="team.html" class="textcolor">Team</a></li>
+                        <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                        <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                        <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Page Editor</h3>
+                    <ul>
+                        <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                        <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                        <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                        <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Validation Page</h3>
+                    <ul>
+                        <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                        <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                        <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                        <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Climate Action. All rights reserved.</p>
+            </div>
+        </footer>
+
+            <script>
+            // ====== JavaScript for AIS ======
+            const cards = document.querySelectorAll('.action-card');
+            const selectedCount = document.getElementById('selected-count');
+            const impactScore = document.getElementById('impact-score');
+            const impactLevel = document.getElementById('impact-level');
+            const resetBtn = document.getElementById('reset-btn');
+
+            let totalPoints = 0;
+            let selectedActions = 0;
+
+            function updateFeedback() {
+                selectedCount.textContent = selectedActions;
+                impactScore.textContent = totalPoints;
+
+                // Remove old background classes
+                document.body.classList.remove('low-impact','medium-impact','high-impact');
+
+                if (totalPoints > 0 && totalPoints < 5) {
+                    impactLevel.textContent = "Low Impact – Try contributing more actions to make a difference.";
+                    document.body.classList.add('low-impact');
+                } else if (totalPoints >= 5 && totalPoints < 10) {
+                    impactLevel.textContent = "Medium Impact – Good effort, but you can still do more.";
+                    document.body.classList.add('medium-impact');
+                } else if (totalPoints >= 10 && totalPoints <= 15) {
+                    impactLevel.textContent = "High Impact – Great contribution, keep it up!";
+                    document.body.classList.add('high-impact');
+                }else {
+                    impactLevel.textContent = "Choose actions to see your impact level.";
+                }
+            }
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const points = parseInt(card.getAttribute('data-points'));
+
+                    if (card.classList.contains('selected')) {
+                        card.classList.remove('selected');
+                        totalPoints -= points;
+                        selectedActions -= 1;
+                    } else {
+                        card.classList.add('selected');
+                        totalPoints += points;
+                        selectedActions += 1;
+                    }
+
+                    updateFeedback();
+                });
+            });
+
+            // Reset functionality
+            resetBtn.addEventListener('click', () => {
+                cards.forEach(card => card.classList.remove('selected'));
+                totalPoints = 0;
+                selectedActions = 0;
+                updateFeedback();
+            });
+        </script>
+    </body>
+</html>

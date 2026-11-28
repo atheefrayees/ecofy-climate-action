@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Page Editor Student 2 - M.R.M.Atheef</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css"> <!-- External CSS link -->
+        <style>
+            .text-italic {
+                font-style: italic;
+            }
+        </style>
+    </head>
+    <body>
+
+    <section class="header content-header">
+            <!-- Navigation bar -->
+            <nav>
+                <!-- Website title / logo text -->
+                <h2 class="logo-title">Climate Action</h2>
+                <!-- Logo image that links to home page -->
+                <a href=""></a>
+                <!-- Navigation menu links -->
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AI Simulator</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html">User Profile</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <header class="content-top-banner">
+                <h1>M.R.M.Atheef, ECOFY, Splash + AIS Page</h1>
+            </header>
+
+            <div class="container-page-editor">
+                <!-- Main content area -->
+                <main class="main-page-editor">
+
+                    
+                    <!-- Section 1 -->
+                    <section class="section-page-editor">
+                        <h2 id="splash" class="h2-page-editor">Splash Screen</h2>
+                            <h3 class="h3-page-editor">Technical Description</h3>
+                            <p class="p-page-editor">The splash page is designed as an engaging introduction to the website, combining HTML structure, CSS styling, and a small amount of JavaScript to create an interactive and visually appealing entry screen.</p> 
+                            <h4>Key HTML elements and their purposes:</h4>
+                            <p class="p-page-editor">The page uses a simple but effective HTML layout to present key information:</p>
+                            <ul>
+                                <li>The &lt;meta http-equiv="refresh"&gt; tag is used to automatically redirect users to the home page after 4 seconds. This ensures smooth navigation without requiring user interaction.</li>
+                                <li>The &lt;body&gt; is assigned a class (splash-body) to apply full-screen styling and layout control.</li>
+                                <li>A &lt;div&gt; container (splash-container) is used to group all content centrally, improving alignment and readability.</li>
+                                <li>The &lt;img&gt; tag is used to display a visual element (Earth GIF), enhancing engagement. The alt attribute provides a text alternative for accessibility.</li>
+                                <li>Headings (&lt;h1&gt;) are used to display the website title prominently, establishing visual hierarchy.</li>
+                                <li>Paragraph tags (&lt;p&gt;) are used to present the mission statement and team information in a clear, readable format.</li>
+                                <li>The &lt;button&gt; element is used for the “Skip Intro” feature, allowing users to bypass the splash screen and navigate directly to the home page.</li>
+                                <li>The &lt;script&gt; section is used to implement dynamic behavior such as the countdown timer and skip functionality.</li>
+                            </ul>
+
+                            <h3 class="h3-page-editor">Key CSS techniques:</h3>
+                            <p class="p-page-editor">CSS is used to create a modern, centered, and visually appealing splash screen:</p>
+                            <ul>
+                                <li>The .splash-body uses display: flex, justify-content: center, and align-items: center to vertically and horizontally center all content.</li>
+                                <li>height: 100vh ensures the layout fills the entire viewport height, creating a full-screen experience.</li>
+                                <li>A combination of linear-gradient and background-image is used to overlay a dark transparent layer on the background image.</li>
+                                <li>This improves text readability while maintaining an attractive visual background.</li>
+                                <li>background-size: cover and background-position: center ensure the image scales properly across different screen sizes.</li>
+                                <li>Large font sizes (e.g., for &lt;h1&gt;) are used to emphasize the title.</li>
+                                <li>Color choices such as yellow and green are used to match the environmental theme and maintain contrast against the dark background.</li>
+                                <li>A loading spinner is created using a <div> with borders and border-radius: 50%.</li>
+                                <li>The @keyframes rule is used to define a rotation animation, and animation: spin 1s linear infinite creates a continuous spinning effect.</li>
+                                <li>Hover effects on the skip button (:hover) improve interactivity and provide visual feedback.</li>
+                                <li>The .splash-container uses max-width to limit content width and maintain a clean layout.</li>
+                                <li>The .skip-btn is styled with padding, background color, and rounded corners (border-radius) to make it look like a clickable UI element.</li>
+                            </ul>
+                            
+                            <h3 class="h3-page-editor">Key JavaScript concepts:</h3>
+                            <p class="p-page-editor">JavaScript is used to enhance user interaction:</p>
+                            <ul>
+                                <li>A countdown timer is implemented using setInterval() to update the text every second.</li>
+                                <li>The countdown dynamically changes the message displayed to the user.</li>
+                                <li>clearInterval() is used to stop the timer when it reaches zero or when the skip button is clicked.</li>
+                                <li>The window.location.href property is used to redirect users instantly when the skip button is pressed.</li>
+                            </ul>
+                            <p class="p-page-editor">The splash page is designed to:</p>
+                            <ul>
+                                <li>Engage users visually with animations and imagery.</li>
+                                <li>Provide key information quickly, such as the website mission and team members.</li>
+                                <li>Ensure smooth navigation through automatic redirection and a manual skip option.</li>
+                                <li>Maintain readability using contrast-enhancing overlays.</li>
+                                <li>Deliver a modern UI experience through centered layout and animation effects.</li>
+                            </ul>
+                            <p class="p-page-editor">By combining HTML for structure, CSS for design, and JavaScript for interactivity, the splash page achieves both functional efficiency and strong visual impact.</p>
+
+
+                            <h3 class="h3-page-editor">Accessibility</h3>
+                                <p class="p-page-editor">Accessibility was considered in the design of the splash page to ensure that users with different abilities can access and interact with the content effectively.</p>
+                                <ul>
+                                    <li>The &lt;img&gt; element includes an alt attribute (“Gif of Earth”), which provides a text description for screen readers.</li>
+                                    <li>This ensures that visually impaired users can understand the purpose of the image even if they cannot see it.</li>
+                                    <li>High-contrast colors (light text on a dark background) are used to improve readability.</li>
+                                    <li>A semi-transparent dark overlay (linear-gradient) is applied on the background image to ensure that text remains clearly visible.</li>
+                                    <li>Proper HTML elements such as &lt;h1&gt; and &lt;p&gt; are used to organize content logically.</li>
+                                    <li>The main title is emphasized using a heading tag, allowing screen readers to identify it as the primary heading.</li>
+                                    <li>The “Skip Intro” button is implemented using a &lt;button&gt; element, which is naturally accessible via keyboard (using the Tab key and Enter key).</li>
+                                    <li>This allows users who cannot use a mouse to still navigate past the splash screen.</li>
+                                    <li>A “Skip Intro” option is provided to allow users to bypass the splash screen instead of waiting for the automatic redirect.</li>
+                                    <li>This is important for users who may find animations or delays inconvenient.</li>
+                                    <li>The loading spinner uses continuous animation, but it is simple and non-distracting.</li>
+                                    <li>The short duration (4 seconds) minimizes potential discomfort for users sensitive to motion.</li>
+                                    <li>The automatic redirect (after 4 seconds) ensures users are not stuck on the splash screen.</li>
+                                    <li>At the same time, the skip button gives users control over timing, which improves accessibility. </li>
+                                </ul>
+                            
+                                <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                                <p class="p-page-editor"><a href="validation_ST2.html#splash">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                            <h3 class="h3-page-editor">Link to the page</h3>
+                                <p class="p-page-editor"><a href="splash.html" target="_blank">Link to the Splash page.</a></p>
+                    </section>
+
+
+                    <!-- Section 2 -->
+                    <section class="section-page-editor">
+                        <h2 id="ais" class="h2-page-editor">Action Impact Simulator</h2>
+                            <h3 class="h3-page-editor">Technical Description</h3>
+                                <p class="p-page-editor">The AI Simulator page is built using HTML5 and CSS3, structured to provide an interactive user experience for climate action awareness. 
+                                    The page uses semantic HTML tags such as &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, and &lt;footer&gt; to organize the content logically, improving readability and maintainability.</p> 
+                                <h4>Key HTML elements and their purposes:</h4>
+                                <ul>
+                                    <li>&lt;section class="header ai-header"&gt;: Creates a visually distinct header with a background image, hosting navigation links and the main introduction text.</li>
+                                    <li>&lt;nav&gt; and &lt;ul&gt;: Structure the navigation bar, allowing easy access to other pages of the site.</li>
+                                    <li>&lt;div class="card-container"&gt; and &lt;div class="action-card"&gt;: Implement a grid layout of interactive action cards for the simulator. Each card includes an &lt;img&gt; for visual representation, &lt;h3&gt; for the title, and &lt;p&gt; for description and impact points.</li>
+                                    <li>&lt;button id="reset-btn"&gt;: Provides interactivity to reset the simulator selections.</li>
+                                </ul>
+                                <h4>Key CSS techniques:</h4>
+                                <ul>
+                                    <li>CSS Grid (display: grid): Used for .card-container to create a flexible 3-column layout that adapts to different screen sizes.</li>
+                                    <li>Hover effects (:hover): .action-card:hover uses transform and box-shadow to give visual feedback when a card is selected.</li>
+                                    <li>Responsive images (object-fit: cover): Ensures card images maintain their aspect ratio and fill the container without distortion.</li>
+                                    <li>Dynamic background changes: body.low-impact, body.medium-impact, and body.high-impact classes change the page background according to user selections using JavaScript, enhancing visual feedback.</li>
+                                    <li>Transitions (transition): Smooth animations for background changes and card hover effects, improving the user experience.</li>
+                                    <li>Feedback card styling: .feedback-card uses backdrop-filter: blur(10px) and semi-transparent backgrounds to make the feedback visually appealing while keeping content readable.</li>
+                                </ul>
+                                <h4>Key JavaScript concepts:</h4>
+                                <ul>
+                                    <li>querySelectorAll and getElementById for selecting DOM elements.</li>
+                                    <li>Event listeners (addEventListener) for handling user clicks.</li>
+                                    <li>Class manipulation (classList.add, classList.remove, classList.contains) to track selection state.</li>
+                                    <li>DOM updates (textContent) to show feedback dynamically.</li>
+                                    <li>Conditional logic (if...else if) to determine impact levels.</li>
+                                </ul>
+
+                            <h3 class="h3-page-editor">Accessibility</h3>
+                                <p class="p-page-editor">Accessibility was considered to ensure that users of all abilities can interact with the page effectively:</p>
+                                <ul>
+                                    <li>Alt text for images: All action images have descriptive alt attributes (e.g., "Recycle and Reuse"), allowing screen readers to convey the content to visually impaired users.</li>
+                                    <li>Keyboard accessibility: Cards are implemented as clickable &lt;div&gt; elements, and the reset button &lt;button&gt; can be accessed via keyboard navigation.</li>
+                                    <li>Color contrast: Text colors (e.g., yellow headings and dark text on light backgrounds) were chosen to meet contrast standards for readability.</li>
+                                    <li>Semantic HTML: Using &lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt; and heading tags (&lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;) helps screen readers understand the page structure.</li>
+                                    <li>Clear feedback messages: The simulator provides real-time textual feedback (Selected Actions, Total Impact Score, and Impact Level) so that users relying on assistive technology can follow their progress.</li>
+                                </ul>
+
+                            <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                                <p class="p-page-editor"><a href="validation_ST2.html#ais"">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                                
+                            <h3 class="h3-page-editor">Link to the page</h3>
+                                <p class="p-page-editor"><a href="ais.html" target="_blank">Link to the AIS Page.</a></p>
+                    </section>
+
+                    <!-- Section 3 -->
+                    <section class="section-page-editor">
+                        <h2 id="content" class="h2-page-editor">Content Page</h2>
+                        <h3 class="h3-page-editor">Technical Description</h3>
+                        <h4>Key HTML elements and their purposes:</h4>
+                        <p class="p-page-editor">The content page was developed using structured HTML5 semantic elements and organized CSS styling to ensure clarity, usability, and a visually appealing layout.</p> 
+                        <p class="p-page-editor">The page uses a well-organized hierarchy of HTML elements to separate different parts of the content:</p>
+                        <ul>
+                            <li>The &lt;section&gt; tag is used to divide the page into meaningful content blocks such as Introduction, Why It Matters, and Community Actions. This improves readability and helps with navigation.</li>
+                            <li>The &lt;nav&gt; element is used twice:</li>
+                            <ul>
+                                <li>One for the main navigation bar, allowing users to move between pages.</li>
+                                <li>Another for the internal sidebar navigation, which links to specific sections using anchor links (#section-id). This enhances user experience by enabling quick navigation within the page.</li>
+                            </ul>
+                            <li>The &lt;main&gt; tag wraps the primary content, indicating the core area of the page for both browsers and accessibility tools.</li>
+                            <li>Headings (&lt;h1&gt;, &lt;h3&gt;, &lt;h4&gt;) are used in a structured way to maintain a clear content hierarchy, improving both readability and SEO.</li>
+                            <li>Lists (&lt;ul&gt;, &lt;li&gt;) are used to present information in bullet form, making key points easier to scan.</li>
+                            <li>The &lt;a&gt; tag is used for both navigation and call-to-action buttons (e.g., “To Calculate” and “To Join”), linking users to other pages.</li>
+                            <li>The &lt;footer&gt; provides additional information such as links and contact details, maintaining consistency across the website.</li>
+                        </ul>
+
+                        <h4>Key CSS techniques:</h4>
+                        <p class="p-page-editor">CSS is used to control layout, spacing, and visual design:</p>
+                        <ul>
+                            <li>The .content-sidebar uses position: fixed to keep the sidebar visible while scrolling. This improves accessibility and navigation.</li>
+                            <li>The .content-main-wrapper uses margin-left to create space for the sidebar, preventing overlap and ensuring a clean layout.</li>
+                            <li>The use of height: calc(100vh - 100px) ensures the sidebar adapts to the viewport height dynamically.</li>
+                            <li>A glassmorphism effect is applied using backdrop-filter: blur() and semi-transparent borders to create a modern UI.</li>
+                            <li>box-shadow is used to add depth and make elements appear elevated from the background.</li>
+                            <li>border-radius softens edges, contributing to a more professional and user-friendly appearance.</li>
+                            <li>Background images (background: url(...) no-repeat center/cover) are used for content cards to enhance visual appeal.</li>
+                            <li>Consistent font sizes and colors are used to maintain readability.</li>
+                            <li>Headings are styled with borders and spacing (border-bottom, padding-bottom) to clearly separate sections.</li>
+                            <li>Hover effects (:hover) on navigation links improve interactivity and provide visual feedback to users.</li>
+                            <li>padding and margin are used throughout to create proper spacing between elements.</li>
+                            <li>scroll-behavior: smooth enhances navigation by providing smooth scrolling when users click sidebar links.</li>
+                            <li>Images use float: right to wrap text around them, making the layout more dynamic.</li>
+                            <li>object-fit: cover ensures images maintain proper proportions without distortion.</li>
+                        </ul>
+
+
+                        <h3 class="h3-page-editor">Accessibility</h3>
+                        <p class="p-page-editor">Accessibility was an important factor in the design and implementation of this content page to ensure it can be used by a wide range of users, including those with disabilities.</p>
+                        <ul>
+                            <li>Semantic elements such as &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, and &lt;footer&gt; are used to clearly define the structure of the page.</li>
+                            <li>This allows screen readers to interpret the content correctly and helps users navigate efficiently.</li>
+                            <li>Proper heading hierarchy (&lt;h1&gt;, &lt;h3&gt;, &lt;h4&gt;) ensures that assistive technologies can understand the organization of content.</li>
+                            <li>The sidebar navigation uses anchor links (#section-id) to allow users to quickly jump to specific sections.</li>
+                            <li>This is especially helpful for keyboard users and users with mobility impairments, reducing the need for excessive scrolling.</li>
+                            <li>Information is presented using lists (&lt;ul&gt;, &lt;li&gt;) and short paragraphs, making it easier to read and understand.</li>
+                            <li>Clear section headings improve content scanning for all users, including those with cognitive difficulties.</li>
+                            <li>Color contrast is considered by using light text on darker backgrounds and vice versa to improve readability.</li>
+                            <li>Hover effects on links provide visual feedback, helping users identify interactive elements.</li>
+                            <li>All navigation links (&lt;a&gt; elements) are keyboard-accessible by default, allowing users to navigate using the Tab key.</li>
+                            <li>Buttons styled as links are still functional because they use proper &lt;a&gt; tags.</li>
+                            <li>The use of scroll-behavior: smooth improves user experience by providing a gradual transition between sections, helping users maintain context.</li>
+                            <li>The &lt;img&gt; tag includes the alt attribute (even though currently empty), which can be used to provide descriptive text for screen readers.</li>
+                            <li>This ensures images can be understood by visually impaired users when properly filled.</li>
+                            <li>A fixed sidebar and structured layout provide predictable navigation, which is beneficial for users with cognitive or learning disabilities.</li>
+                        </ul>
+
+                        <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                        <p class="p-page-editor"><a href="validation_ST2.html#content"">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+        
+                        <h3 class="h3-page-editor">Link to the page</h3>
+                        <p class="p-page-editor"><a href="content_ST2.html" target="_blank">Link to the Content Page</a></p>
+                    </section>
+
+                    <!-- Section 4 -->
+                    <section class="section-page-editor">
+                        <h2 id="challenge" class="h2-page-editor"> Challenges and Lessons Learned</h2>
+                            <p class="p-page-editor">During the development of the Climate Action website, several challenges arose across the three pages, each providing valuable learning experiences.</p> 
+                            <p class="p-page-editor">On splash.html, implementing the countdown timer and skip functionality required careful coordination between JavaScript and the meta refresh tag. Ensuring the timer updated correctly while allowing users to skip the intro taught the importance of managing multiple interactive elements simultaneously.</p>
+                            <p class="p-page-editor">For content page.html, creating a structured, multi-section layout with internal navigation was challenging. Organizing long content with headings, images, and lists while maintaining readability and responsive design highlighted the value of semantic HTML and CSS flex/grid techniques. Ensuring accessible navigation and descriptive alt text for images reinforced the importance of accessibility for all users.</p>
+                            <p class="p-page-editor">On ais.html, building the interactive Action Impact Simulator required managing dynamic card selections, calculating impact points, and updating feedback and backgrounds in real-time. Handling selection states, responsive card layouts, and smooth background transitions improved skills in JavaScript logic and DOM manipulation.</p>
+                            <p class="p-page-editor">Lessons learned include the importance of planning content structure, writing modular and maintainable code, and prioritizing user experience through interactivity, responsiveness, and accessibility. These challenges strengthened technical skills in HTML, CSS, and JavaScript, while also emphasizing how thoughtful design and engagement enhance learning and usability for website visitors.</p> 
+                    </section>
+
+                    <!-- Section 5 -->
+                    <section class="section-page-editor">
+                        <h2 id="compliance" class="h2-page-editor"> Compliance</h2>
+                            <p class="p-page-editor">The web pages I developed—splash.html, content_page.html, and ais.html—adhere to Janet regulations governing web page publication. Compliance has been considered in several areas:</p> 
+                            <ul>
+                                <li>All content is educational and appropriate, aimed at raising awareness about climate change. No malicious code, unauthorized access mechanisms, or harmful scripts have been used, aligning with Janet’s Acceptable Use Policy (AUP) and the Computer Misuse Act 1990.</li>
+                                <li>No unnecessary personal data is collected from users. Where user interaction occurs (e.g., impact score in ais.html), data handling is minimal, and sensitive information is not stored. This follows GDPR and the UK Data Protection Act 2018 requirements.</li>
+                                <li>All pages avoid insecure scripts and include secure navigation links.</li>
+                                <li>Interactive JavaScript in ais.html is safe and only updates page elements dynamically, without exposing vulnerabilities.</li>
+                                <li>HTTPS hosting is assumed for deployment, consistent with secure communication standards.</li>
+                                <li>All images and assets used are either owned, free-to-use, or properly credited. No copyrighted content is used without permission, complying with Janet ethical use requirements.</li>
+                                <li>While no incidents occurred, I am aware that any security or accessibility issues discovered must be reported to the institution’s IT department or Janet CSIRT.</li>
+                            </ul>
+                            
+                    </section>
+
+                    <!-- Section 6 -->
+                    <section class="section-page-editor">
+                        <h2 id="group" class="h2-page-editor"> Group Meetings and Individual Contribution Log</h2>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th colspan="6">Group Meetings and Contribution Log</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Meeting</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>Format</th>
+                                        <th>Objective</th>
+                                        <th>Attended</th>
+                                        <th>Your Individual Contribution</th>
+                                    </tr>
+                                </thead>
+                                
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>7 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Agree SDG and assign roles</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to take responsibility for the Splash Screen and AIS Page.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>2</td>
+                                        <td>11 MAR 2026</td>
+                                        <td>Face-to-Face</td>
+                                        <td>Review Home Page design</td>
+                                        <td>Yes</td>
+                                        <td>I suggested the card-based layout.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>3</td>
+                                        <td>14 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Assign Content Page topic</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to take responsibility for developing the content for my assigned topic.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>4</td>
+                                        <td>24 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and assign individual page</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to begin work on the Splash Screen and AIS page.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>5</td>
+                                        <td>26 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and assign individual page</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>6</td>
+                                        <td>29 March 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and submission</td>
+                                        <td>Yes</td>
+                                        <td>Finalized all assigned tasks</td>
+                                    </tr> 
+                                
+                                </tbody>
+                                
+                            </table>
+                            
+                    </section>
+
+                    <section class="section-page-editor">
+                        <h2 id="ref" class="h2-page-editor">References</h2>
+                        <p class="p-page-editor">Provide links to resources you used following a consistent format (e.g., APA, MLA, or a simplified style). For example:<br><br>
+                            <ul class="ref">
+                                <li>GARP, 2024. <span class="text-italic">Measure Global Warming.</span> Available at: <a href="https://www.garp.org/risk-intelligence/sustainability-climate/measure-global-warming-240620" target="_blank">https://www.garp.org/risk-intelligence/sustainability-climate/measure-global-warming-240620</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>Sustainable Business Magazine, 2024. <span class="text-italic">Deforestation Solutions: Effective Strategies and How You Can Help.</span> Available at: <a href="https://sustainablebusinessmagazine.net/eco-review/deforestation-solutions-effective-strategies-and-how-you-can-help/" target="_blank">https://sustainablebusinessmagazine.net/eco-review/deforestation-solutions-effective-strategies-and-how-you-can-help/</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>Top Africa News, 2024. <span class="text-italic">Kigali Launches Igiticyanjye Community Tree Planting Campaign in Collaboration with Suncasa Project.</span> Available at: <a href="https://www.topafricanews.com/2024/10/26/kigali-launches-igiticyanjye-community-tree-planting-campaign-in-collaboration-with-suncasa-project/" target="_blank">https://www.topafricanews.com/2024/10/26/kigali-launches-igiticyanjye-community-tree-planting-campaign-in-collaboration-with-suncasa-project/</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>Orchard of Flavours, 2024. <span class="text-italic">Workshop: Fruit Tree Propagation.</span> Available at: <a href="https://www.orchardofflavours.com/workshop-fruit-tree-propagation-old" target="_blank">https://www.orchardofflavours.com/workshop-fruit-tree-propagation-old</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>Unlock Food, 2024. <span class="text-italic">Tips on Reducing Food Waste at Home.</span> Available at: <a href="https://www.unlockfood.ca/en/Articles/Cooking-And-Food/Cooking-Methods/Tips-On-Reducing-Food-Waste-At-Home.aspx" target="_blank">https://www.unlockfood.ca/en/Articles/Cooking-And-Food/Cooking-Methods/Tips-On-Reducing-Food-Waste-At-Home.aspx</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>ALG Global, 2024. <span class="text-italic">How Can Policymakers Encourage Use of Public Transport in Urban Environments.</span> Available at: <a href="https://www.alg-global.com/blog/land/how-can-policymakers-encourage-use-public-transport-urban-environments" target="_blank">https://www.alg-global.com/blog/land/how-can-policymakers-encourage-use-public-transport-urban-environments</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>UniSort, 2024. <span class="text-italic">How Do Recycling Bins Help the Environment.</span> Available at: <a href="https://www.unisort.co.uk/how-do-recycling-bins-help-the-environment/" target="_blank">https://www.unisort.co.uk/how-do-recycling-bins-help-the-environment/</a> (Last accessed: 29 Mar 2026).</li>
+                                <li>CNET, 2024. <span class="text-italic">Solar Cheat Sheet: Your Complete Guide to Getting Solar Panels at Home.</span> Available at: <a href="https://www.cnet.com/home/solar/solar-cheat-sheet-your-complete-guide-to-getting-solar-panels-at-home/" target="_blank">https://www.cnet.com/home/solar/solar-cheat-sheet-your-complete-guide-to-getting-solar-panels-at-home/</a> (Last accessed: 29 Mar 2026).</li>
+                            </ul>
+                    </section>
+
+                    <a href="#top" class="top-btn">↑ Go to top</a>
+                </main>
+
+                <!-- Sidebar area -->
+                <aside>
+                    <h3 class="h3-page-editor">Core pages developed:</h3>
+
+                    <ul class="top-level-ul">
+                        
+                        <li>Student 2</li>
+                        <ul> 
+                            <li><a href="#splash">Splash Screen</a></li>
+                            <li><a href="#ais">Action Impact Simulator</a></li>
+                            <li><a href="#content">Content</a></li>
+                        </ul>
+                        <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                        <li><a href="#compliance">Compliance</a></li>
+                        <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                        <li><a href="#ref">References</a></li>
+                    </ul>
+                </aside>
+            </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About Climate Action</h3>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html"class="textcolor">Home</a></li>
+                    <li><a href="gallery.html"class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html"class="textcolor">AI Simulator</a></li>
+                    <li><a href="team.html"class="textcolor">Team</a></li>
+                    <li><a href="feedback.html"class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html"class="textcolor">User Profile</a></li>
+                    <li><a href="sitemap.html"class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html"class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="#"class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html"class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST4.html"class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html"class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html"class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html"class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html"class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+</html>

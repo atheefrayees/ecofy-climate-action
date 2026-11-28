@@ -1,0 +1,654 @@
+/* Reset default browser margin and padding for all elements */
+*{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+body {
+    margin:0;
+    padding:0;
+}
+
+main{
+    background-color:#1e401e ;
+}
+
+
+/* ================= HEADER SECTIONS ================= */
+
+/* Header section with full screen background image and dark overlay */
+.header{
+    min-height:100vh;
+    width:100%;
+    background-position:center;
+    background-size:cover;
+    position:relative;
+}
+
+/*content-page background */
+.content-header{
+    background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/climate.png");
+}
+
+/* ================= NAVIGATION ================= */
+
+nav{
+    display:flex;
+    padding:2% 6%;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    height:10%;
+    margin:auto;
+}
+
+nav img{
+    width:150px;
+}
+
+.nav-links{
+    flex:1;
+    text-align:right;
+    background:rgba(0,0,0,0.6);
+    width:100%;
+    padding:5px 0;
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+.nav-links ul li{
+    list-style:none;
+    display:inline-block;
+    padding:8px 12px;
+    position:relative;
+}
+
+.nav-links ul li a{
+    color:rgb(163, 241, 8);
+    text-decoration:none;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.nav-links ul li a.active{
+    font-weight:bold;
+    color:rgb(146, 224, 178);
+    border-bottom:2px solid white;
+}
+
+/* Hover underline animation */
+.nav-links ul li::after{
+    content:'';
+    width:0%;
+    height:2px;
+    background:yellow;
+    display:block;
+    margin:auto;
+    transition:0.5s;
+}
+
+.nav-links ul li:hover::after{
+    width:100%;
+}
+
+/* ================= HEADER LOGO ================= */
+
+.logo-title{
+    color:white;
+    font-size:22px;
+    text-align:right;
+    margin-right:20px;
+    font-family:'Segoe UI';
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.gif-size{
+    width:80px;
+    margin-right:10px;
+}
+
+
+
+/* ================= TEXT / TYPOGRAPHY ================= */
+
+h1{
+    font-size:36px;
+    font-weight:600;
+}
+
+h3{
+    text-align:center;
+    font-weight:600;
+    margin:10px 0;
+}
+
+p{
+    color:black;
+    font-size:14px;
+    font-weight:300;
+    line-height:22px;
+    padding-left:10px;
+}
+
+.h1-colored{
+    color:yellow;
+}
+
+.para-colored{
+    color:#6fc865;
+    font-size: 20px;
+}
+
+.text{
+    width:90;
+    color:#fff;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    margin:10px 0 40px;
+    font-size:62px;
+}
+
+
+/* ================= SVG DESIGN ================= */
+.custom-shape-divider-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg); 
+}
+.custom-shape-divider-bottom svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 80px; 
+}
+.custom-shape-divider-bottom .shape-fill {
+    fill: #1e401e; 
+}
+
+
+
+/* ================= BUTTON ================= */
+.button{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    padding:12px 25px;
+    font-size:13px;
+    background-color:green;
+    position:relative;
+    cursor:pointer;
+    scroll-behavior:smooth;
+    font-weight:bold;
+    border-radius:6px;
+}
+
+.button:hover{
+    border:1px solid yellow;
+    background-color:#2cab1f;
+    transition:1s;
+}
+
+.button-center {
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    margin:20px 0px 0px 0px;
+}
+
+
+
+/* ================= CARDS ================= */
+
+.cards-section{
+    padding:50px 20px;
+    background:transparent;
+}
+
+.cards-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:40px;
+    margin:right;
+}
+
+.card{
+    background: rgb(109, 226, 150);
+    border-radius: 20px;
+    padding: 15px;
+    flex: 1;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition:0.3s;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin:10px 0;
+    font-size:18px;
+}
+
+.card p{
+    font-size:14px;
+    color:#242823;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+
+
+/* ================= FOOTER ================= */
+
+.footer{
+    background-color:#121212;
+    color:#cccccc;
+    width:100%;
+    box-sizing:border-box;
+    padding:50px 0 20px 0;
+    font-family:Arial, sans-serif;
+    border-top:1px solid rgba(72, 162, 60, 0.3);
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    padding:0 20px;
+    gap:30px;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact{
+    flex:1;
+    min-width:200px;
+}
+
+.footer h3{
+    color:#f0f84b;
+    margin-bottom:20px;
+    font-size:1.2rem;
+}
+
+.footer-links{
+    text-align:center;
+    color:green;
+    font-family:Arial;
+}
+
+.footer-links ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-links ul li{
+    margin:center;
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    color:white;
+    text-decoration:none;
+    transition:color 0.3s;
+}
+
+.footer-links a:hover{
+    color:#48a23c;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:20px;
+    border-top:2px solid #48a23c;
+    width:90%;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.footer-bottom p{
+    font-size:14px;
+    color:#888;
+}
+
+footer.color{
+    text-align:center;
+}
+
+.textcolor{
+    color:greenyellow;
+}
+
+.color{
+    color:rgb(159, 225, 29);
+}
+
+.footer-para{
+    color:#39d12a;
+}
+
+/* ================= SOCIAL ICONS FOR FOOTER ================= */
+
+.social-icons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.social-icons img{
+    width:25px;
+    height:auto;
+    filter:brightness(0) invert(1);
+}
+
+
+
+/* ================= CONTENT PAGE ================= */
+
+.content-sidebar {
+    position: fixed;
+    top: 80px;
+    width: 250px; 
+    height: calc(100vh - 100px);
+    background:transparent 200px;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Sidebar Title */
+.content-sidebar h2 {
+    font-size: 22px;
+    color: #a8ff60;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+
+/* Sidebar Links */
+.content-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.content-nav-links li {
+    margin: 10px 0;
+}
+
+.content-nav-links a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #d4ff9d;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Hover / Active link */
+.content-nav-links a:hover,.content-nav-links a.active {
+    background: rgba(255,255,255,0.1);
+    padding-left: 18px;
+    color: #f0ff6a;
+}
+
+/* Main Content Spacing */
+.content-main-wrapper {
+    margin-left: 300px; 
+    padding: 30px;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== CONTENT PAGE BANNER ===== */
+
+.content-top-banner {
+    background: linear-gradient(to right, #629962, #294026);
+    color: rgb(230, 240, 157);
+    /*color: rgb(207, 221, 108);*/
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 0 0 10px 10px;
+}
+
+/* Card Styling */
+.content-page-card {
+    backdrop-filter: blur(10px);          /* glass effect */
+    -webkit-backdrop-filter: blur(10px);  /* for Safari */
+
+    border-radius: 12px;
+    padding: 30px;
+    margin: 0 0 30px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2); /* subtle border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    overflow: hidden;
+    background: url("../assets/yellow_tint.jpg") center center / cover no-repeat;
+
+}
+
+.content-page-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #102b0f;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+    font-size:25px;
+}
+
+.content-page-image{
+    float:right;
+    width:20%;
+    max-height:auto;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* ===== CONTENT PAGE FOOTER ===== */
+.content-main-footer {
+    background-color:white; /* Light blue/teal from image */
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.content-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+}
+
+.content-footer-grid ul {
+    list-style: none;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 15px;
+}
+
+.bolded{
+    font-size:150%;
+}
+
+/* ================= Go to Top Button ================= */
+.top-btn {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: green;
+color: white;
+padding: 12px 18px;
+text-decoration: none;
+border-radius: 8px;
+font-weight: bold;
+}
+
+.top-btn:hover {
+    background: #26481d;
+    color: yellow;
+}
+
+
+/* ================= Page Validator CSS ================= */
+
+.main-page-editor{
+    background:initial;
+    flex: 3;
+}
+
+.h1-page-editor{
+    font-size: 32px;
+}
+
+.h3-page-editor{
+    text-align:initial;
+}
+
+.p-page-editor{
+    color:initial;
+    font-size:initial;
+    font-weight:initial;
+    line-height:initial;
+    padding:initial;
+}
+
+.footer-page-editor{
+    background-color:initial;
+    color:initial;
+    width:initial;
+    box-sizing:initial;
+    padding:initial;
+    font-family:initial;
+    border-top:initial;
+}
+.p-page-editor-footer {
+    color: white;
+    
+}
+
+.container-page-editor {
+    display: flex;
+    flex-direction: row-reverse;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+aside {
+    flex: 1;
+    background: url(../assets/yellow_tint.jpg) center center / cover no-repeat;;
+    padding: 22px 15px 15px 15px;
+    border: 1px solid #ddd;
+    margin-right: 20px;
+}
+
+.h2-page-editor{
+    font-size: 24px;
+    color: #333;
+}
+
+.section-page-editor {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: url(../assets/yellow_tint.jpg) center center / cover no-repeat;;
+}
+
+.header-page-editor, .footer-page-editor {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+}
+
+.ref li{
+    list-style: none;
+    padding-bottom: 9px;
+}
+
+aside a{
+    text-decoration : none;
+}
+
+aside li{
+    padding-bottom: 4px;
+}
+
+.stud {
+    text-align: center;
+    padding: 3px;
+    background-color: #cbccc2ef;
+    color: white;
+    margin-top: 8px;
+}
+
+.top {
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+}
+        
+.top a {
+    padding: 10px 20px; /* Adds padding for button-like feel */
+    background-color: #007bff; /* Button color */
+    color: white; /* Text color */
+    text-decoration: none; /* Removes underline */
+    border-radius: 20px; /* Rounds the corners */
+    font-size: 12px; /* Adjust font size */
+    font-weight: bold; /* Make the text stand out */
+}
+
+.top a:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Adds a subtle shadow */
+}
+
+.img-page-editor{
+    width: 90%;
+}
+
+table{
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+th, td{
+    padding: 4px;
+    border: 1px solid black;
+}
+thead{
+    background-color: #333;
+    color: azure;
+}

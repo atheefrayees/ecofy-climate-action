@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Team</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+        <style>
+            /* team page background */
+            .team-header{
+            background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url("../assets/team.jpg");
+            }
+
+            /* Team section */
+            .team {
+                padding: 40px;
+            }
+
+            .team-container {
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+                margin-top: 5px;
+            }
+
+            /* Card */
+            .card-team {
+                position: relative;
+                width: 600px;
+                height: 500px;
+                overflow: hidden;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .card-team img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+           /* Hidden info */
+            .info {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;  
+
+                background: rgba(0, 0, 0, 0.9);
+                color: white;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+
+                opacity: 0;
+                transition: 0.3s;
+                color:rgb(163, 241, 8);
+    
+            }
+
+            /* Hover effect */
+            .card-team:hover .info,
+            .card-team:focus .info {
+                opacity: 1;
+            }
+
+            .p-team{
+                color: white;
+            }
+
+            .info .p-team,
+            .info ul li {
+                font-size: 20px;
+                color:rgb(163, 241, 8);
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <section class="header team-header">
+                <nav>
+                    <h2 class="logo-title">Climate Action</h2>
+                    <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                    <div class="nav-links">
+                        <ul>
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="ais.html">AI Simulator</a></li>
+                            <li><a href="team.html" class="active">Team</a></li>
+                            <li><a href="feedback.html">Feedback</a></li>
+                            <li><a href="profile.html">User Profile</a></li>
+                            <li><a href="sitemap.html">Sitemap</a></li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!--SVG DESIGN-->
+                <div class="custom-shape-divider-bottom">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                    </svg>
+                </div>
+
+                <!-- Main introduction text area -->
+                <div class="text">
+                    <!-- Main heading -->
+                    <h1 class="h1-colored">Our Team: Working Together for a Better Future</h1>
+                    <p class="para-colored">Our team is a group of dedicated individuals committed to creating meaningful solutions and delivering high-quality work. 
+                        Each member contributes unique skills, ideas, and creativity to achieve our shared goals. 
+                        we ensure that every part of the project is completed effectively. 
+                        Together, we strive to learn, grow, and make a positive impact through our work.</p>
+                    <!-- Button link -->
+                    <a href="#action" class="button">See the team</a> 
+                </div>
+            </section>
+        </header>
+
+        <main id="action">
+            <section class="team">
+
+            <div class="team-container">
+
+                <div class="card-team" tabindex="0">
+                    <img src="../assets/gajananan-profile-img.jpeg" alt="Image of Gajananan">
+                    <div class="info">
+                        <h2>Gajananan</h2>
+                        <p class="p-team">Student 1</p>
+                        <P class="p-team">Contributed To :</P>
+                        <ul>
+                            <li>Home + Template</li>
+                            <li>Gallery</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-team" tabindex="0">
+                    <img src="../assets/atheef-profile-img.jpeg" alt="Image of Atheef">
+                    <div class="info">
+                        <h2>Atheef</h2>
+                        <p class="p-team">Student 2</p>
+                        <P class="p-team">Contributed To :</P>
+                        <ul>
+                            <li>Splash Screen</li>
+                            <li>AI Simulator</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <div class="card-team" tabindex="0">
+                    <img src="../assets/arshad-profile-img.jpeg" alt="Image of Arshad">
+                    <div class="info">
+                        <h2>Arshad</h2>
+                        <p class="p-team">Student 3</p>
+                        <P class="p-team">Contributed To :</P>
+                        <ul>
+                            <li>Feedback</li>
+                            <li>Team</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-team" tabindex="0">
+                    <img src="../assets/dulina-profile-img.jpeg" alt="Image of Dulina">
+                    <div class="info">
+                        <h2>Dulina</h2>
+                        <p class="p-team">Student 4</p>
+                        <P class="p-team">Contributed To :</P>
+                        <ul>
+                            <li>User Profile</li>
+                            <li>Sitemap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+
+            </div>
+        </section>
+        </main>
+
+        <!--FOOTER-->
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About Climate Action</h3>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="textcolor">Home</a></li>
+                    <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html" class="textcolor">AI Simulator</a></li>
+                    <li><a href="#" class="textcolor">Team</a></li>
+                    <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                    <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Sitemap</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+        <style>
+            /* sitemap page background */
+            .sitemap-header{
+                background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/sitemap_2.png");
+            }
+
+            .sitemap-box {
+                background: lightgreen;
+                border-radius: 20px;
+                padding: 30px;
+                margin: 30px auto;
+                max-width: 1100px;
+                overflow-x: auto;
+                text-align: center;
+            }
+            
+            h1 {
+                text-align: center;
+                color: yellow;
+            }
+            
+            svg {
+                display: block;
+                margin: 0 auto;
+                width: 100%;
+                height: auto;
+            }
+            
+            /* HOVER EFFECT - for mouse users */
+            .sitemap-box a:hover rect {
+                fill: #8bc34a;
+                }
+            
+            /* FOCUS EFFECT - for keyboard users (accessibility requirement) */
+            .sitemap-box a:focus rect {
+                stroke: black;
+                stroke-width: 4;
+                filter: drop-shadow(0 0 5px gold);
+                outline: none;
+            }
+
+            .sitemap-main {
+            background: rgb(8, 65, 8);
+            min-height: 100vh;
+            padding: 20px;
+            }
+
+            .sitemap-text-white {
+            fill: white;
+            font-size: 12px;
+            text-anchor: middle;
+        }
+
+        .sitemap-header-dark {
+            fill: #1a3c1a;
+            font-size: 12px;
+            text-anchor: middle;
+        }
+
+        .sitemap-text-white-small {
+            fill: white;
+            font-size: 10px;
+            text-anchor: middle;
+        }
+        .sitemap-instruction {
+            text-align: center;
+            font-size:20px;
+            color:yellow;
+        }
+
+        .sitemap-header {
+            min-height: 100vh;;
+            
+        }
+        </style>
+    </head>
+    <body>
+        <section class="header sitemap-header">
+            <nav>
+                <h2 class="logo-title">Climate Action</h2>
+                <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AI Simulator</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html">User Profile</a></li>
+                        <li><a href="sitemap.html" class="active">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!--SVG DESIGN-->
+            <div class="custom-shape-divider-bottom">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+            
+            <div class="text">
+                <h1 class="h1-colored">Interactive Sitemap for Easy Navigation</h1>
+                <p class="para-colored">Use our interactive sitemap to easily navigate through all pages of the Climate Action website. Each section is clearly organized to help you quickly find the information you need. 
+                    Click on any box below to visit a specific page and explore valuable resources. 
+                    This sitemap is designed to improve your browsing experience and ensure you can access all important content efficiently.</p>
+                <a href="#sitemap-box" class="button">Explore Sitemap</a>
+            </div>
+        </section>
+
+        <main class="sitemap-main" id="sitemap-box">
+
+            <p class="sitemap-instruction">Click any box to visit a page</p>
+
+            <div class="sitemap-box">
+                
+                <svg viewBox="0 0 900 600">
+                    
+                    <!-- TOP: Splash Screen -->
+                    <a href="splash.html" tabindex="0" aria-label="Go to Splash Screen page">
+                        <rect x="375" y="10" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="450" y="35" class="sitemap-text-white">Splash Screen</text>
+                    </a>
+                    
+                    <!-- Line to Home -->
+                    <line x1="450" y1="50" x2="450" y2="80" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- HOME -->
+                    <a href="home.html" tabindex="0" aria-label="Go to Home page">
+                        <rect x="375" y="85" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="450" y="110" class="sitemap-text-white">Home</text>
+                    </a>
+                    
+                    <!-- Lines to 3 main pages -->
+                    <line x1="450" y1="125" x2="450" y2="155" stroke="#2e7d32" stroke-width="2" />
+                    <line x1="450" y1="125" x2="225" y2="155" stroke="#2e7d32" stroke-width="2" />
+                    <line x1="450" y1="125" x2="675" y2="155" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- Row 1: Gallery, AI, Feedback -->
+                    <a href="gallery.html" tabindex="0" aria-label="Go to Gallery page">
+                        <rect x="150" y="160" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="225" y="185" class="sitemap-text-white">📷 Gallery</text>
+                    </a>
+                    
+                    <a href="ais.html" tabindex="0" aria-label="Go to AI Solution page">
+                        <rect x="375" y="160" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="450" y="185" class="sitemap-text-white">🤖 AI Solution</text>
+                    </a>
+                    
+                    <a href="feedback.html" tabindex="0" aria-label="Go to Feedback page">
+                        <rect x="600" y="160" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="675" y="185" class="sitemap-text-white">📝 Feedback</text>
+                    </a>
+                    
+                    <!-- Lines to row 2 -->
+                    <line x1="225" y1="200" x2="225" y2="230" stroke="#2e7d32" stroke-width="2" />
+                    <line x1="450" y1="200" x2="450" y2="230" stroke="#2e7d32" stroke-width="2" />
+                    <line x1="675" y1="200" x2="675" y2="230" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- Row 2: Team, Profile, Sitemap -->
+                    <a href="team.html" tabindex="0" aria-label="Go to Team page">
+                        <rect x="150" y="235" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="225" y="260" class="sitemap-text-white" >👥 Team</text>
+                    </a>
+                    
+                    <a href="profile.html" tabindex="0" aria-label="Go to Profile page">
+                        <rect x="375" y="235" width="150" height="40" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="450" y="260" class="sitemap-text-white">👤 Profile</text>
+                    </a>
+                    
+                    <a href="sitemap.html" tabindex="0" aria-label="Go to Sitemap page">
+                        <rect x="600" y="235" width="150" height="40" fill="#2e7d32" stroke="#1a3c1a" stroke-width="2" rx="8" />
+                        <text x="675" y="260" class="sitemap-text-white">🗺️ Sitemap</text>
+                    </a>
+                    
+                    <!-- Line to content pages -->
+                    <line x1="450" y1="275" x2="450" y2="305" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- Content Pages -->
+                    <text x="450" y="325" class="sitemap-header-dark">CONTENT PAGES</text>
+                    
+                    <a href="content_ST1.html" tabindex="0" aria-label="Go to Student 1 Content page">
+                        <rect x="150" y="340" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="220" y="362" class="sitemap-text-white-small">Student 1</text>
+                    </a>
+                    
+                    <a href="content_ST2.html" tabindex="0" aria-label="Go to Student 2 Content page">
+                        <rect x="300" y="340" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="370" y="362" class="sitemap-text-white-small">Student 2</text>
+                    </a>
+                    
+                    <a href="content_ST3.html" tabindex="0" aria-label="Go to Student 3 Content page">
+                        <rect x="450" y="340" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="520" y="362" class="sitemap-text-white-small">Student 3</text>
+                    </a>
+                    
+                    <a href="content_ST4.html" tabindex="0" aria-label="Go to Student 4 Content page">
+                        <rect x="600" y="340" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="670" y="362" class="sitemap-text-white-small">Student 4</text>
+                    </a>
+                    
+                    <!-- Line to editors -->
+                    <line x1="445" y1="375" x2="445" y2="405" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- Page Editors -->
+                    <text x="450" y="425" class="sitemap-header-dark">PAGE EDITORS</text>
+                    
+                    <a href="pageEditor_ST1.html" tabindex="0" aria-label="Go to Student 1 Page Editor">
+                        <rect x="150" y="440" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="220" y="462" class="sitemap-text-white-small">Editor ST1</text>
+                    </a>
+                    
+                    <a href="pageEditor_ST2.html" tabindex="0" aria-label="Go to Student 2 Page Editor">
+                        <rect x="300" y="440" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="370" y="462" class="sitemap-text-white-small">Editor ST2</text>
+                    </a>
+                    
+                    <a href="pageEditor_ST3.html" tabindex="0" aria-label="Go to Student 3 Page Editor">
+                        <rect x="450" y="440" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="520" y="462" class="sitemap-text-white-small">Editor ST3</text>
+                    </a>
+                    
+                    <a href="pageEditor_ST4.html" tabindex="0" aria-label="Go to Student 4 Page Editor">
+                        <rect x="600" y="440" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="670" y="462" class="sitemap-text-white-small">Editor ST4</text>
+                    </a>
+                    
+                    <!-- Line to validation -->
+                    <line x1="445" y1="475" x2="445" y2="505" stroke="#2e7d32" stroke-width="2" />
+                    
+                    <!-- Validation Pages -->
+                    <text x="450" y="525" class="sitemap-header-dark">VALIDATION</text>
+                    
+                    <a href="validation_ST1.html" tabindex="0" aria-label="Go to Student 1 Validation page">
+                        <rect x="150" y="540" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="220" y="562" class="sitemap-text-white-small">Validation ST1</text>
+                    </a>
+                    
+                    <a href="validation_ST2.html" tabindex="0" aria-label="Go to Student 2 Validation page">
+                        <rect x="300" y="540" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="370" y="562" class="sitemap-text-white-small">Validation ST2</text>
+                    </a>
+                    
+                    <a href="validation_ST3.html" tabindex="0" aria-label="Go to Student 3 Validation page">
+                        <rect x="450" y="540" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="520" y="562" class="sitemap-text-white-small">Validation ST3</text>
+                    </a>
+                    
+                    <a href="validation_ST4.html" tabindex="0" aria-label="Go to Student 4 Validation page">
+                        <rect x="600" y="540" width="140" height="35" fill="#4caf50" stroke="#1a3c1a" stroke-width="2" rx="6" />
+                        <text x="670" y="562" class="sitemap-text-white-small">Validation ST4</text>
+                    </a>
+                    
+                </svg>
+            </div>
+
+        </main>
+
+        <!--FOOTER-->
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>About Climate Action</h2>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="textcolor">Home</a></li>
+                    <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html" class="textcolor">AI Simulator</a></li>
+                    <li><a href="team.html" class="textcolor">Team</a></li>
+                    <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                    <li><a href="#" class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Feedback</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+        <style>
+            /* feedback page background */
+            .feedback-header{
+                background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/feedback_header.jpeg");
+            }
+            
+            .programmes-container {
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                padding: 20px;
+                justify-content: center;
+                align-items: center;
+
+            }
+
+            .program-card {
+                max-width: 300px;
+                background-color: rgb(117, 175, 117);
+                padding: 15px;
+                border-radius: 10px;
+                text-align: center;
+                transition: 0.3s;
+            }
+
+            .program-card img {
+                width: 100%;
+                border-radius: 10px;
+                height: 250px;
+            }
+
+            .program-card:hover {
+                transform: scale(1.05);
+            }
+
+            select {
+                margin: 10px 20px;
+                padding: 8px;
+            }
+
+            .reviews {
+                padding: 20px;
+            }
+
+            .review-card {
+                background-color: rgb(117, 175, 117);
+                padding: 15px;
+                margin: 10px 0;
+                border-radius: 10px;
+            }
+
+            form {
+                padding: 20px;
+            }
+
+            fieldset {
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                padding: 15px;
+            }
+
+            legend {
+                font-weight: bold;
+            }
+
+            input, textarea, select {
+                width: 100%;
+                margin: 8px 0;
+                padding: 8px;
+            }
+
+            button {
+                padding: 10px 15px;
+                cursor: pointer;
+                border: none;
+                background: black;
+                color: white;
+            }
+
+            button:hover {
+                background: #444;
+            }
+
+            #nameError, #emailError {
+                color: red;
+                font-size: 12px;
+            }
+
+            #successMsg {
+                color: green;
+                margin-top: 10px;
+            }
+
+            #heading-text{
+                text-align: center;
+                color:#e0b84f;
+            }
+
+            .p-cards-para-feedback{
+                font-size: 16px;
+            }
+
+            #option-for-programes-for-feedback{
+                width: 40%;
+            }
+
+            #select-for-feedback-start{
+                
+                padding: 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                background: white;
+                cursor: pointer;
+                margin-left: 70px;
+            }
+            
+
+            #label-for-feedback-start{
+                margin-left: 70px;
+                color:#e0b84f;
+            }
+
+            .button-for-feedback-cards{
+                border-radius: 20px;
+            }
+
+            #star-reviews-for-feedback{
+                text-align: left;
+            }
+
+            /* SECTION WRAPPER */
+            .feedback-section {
+                padding: 40px 20px;
+                color: #083d0c;
+            }
+
+            /* FORM CONTAINER */
+            form {
+                max-width: 900px;
+                margin: auto;
+                background: #e8f5e9;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            }
+
+            /* FIELDSETS */
+            fieldset {
+                border: none;
+                margin-bottom: 30px;
+                background: #6fa96f;
+                padding: 30px 20px 20px 20px; /* more top padding */
+                border-radius: 12px;
+            }
+
+            /* LEGEND (FIXED) */
+            legend {
+                font-weight: bold;
+                font-size: 18px;
+                color: #083d0c;
+
+                padding: 5px 12px;
+                background: #e8f5e9;   /* same as form background */
+                border-radius: 8px;
+
+                position: relative;
+                top: -15px;            /* pull it up nicely */
+            }
+
+            /* LABELS */
+            label {
+                font-weight: 600;
+                color: #083d0c;
+            }
+
+            /* INPUTS */
+            input, textarea, select {
+                width: 100%;
+                padding: 10px;
+                border-radius: 8px;
+                border: 1px solid #ccc;
+                transition: 0.3s;
+            }
+
+            /* INPUT HEIGHT FIX */
+            input {
+                height: 40px;
+                box-sizing: border-box;
+            }
+
+            /* FOCUS EFFECT */
+            input:focus, textarea:focus, select:focus {
+                border-color: #1b5e20;
+                box-shadow: 0 0 8px rgba(27,94,32,0.4);
+                outline: none;
+            }
+
+            /* TEXTAREA */
+            textarea {
+                min-height: 100px;
+                resize: vertical;
+                box-sizing: border-box;
+            }
+
+            /* CHARACTER COUNTER */
+            #charCount {
+                font-size: 14px;
+                color: #333;
+            }
+
+            /* BUTTON */
+            button {
+                background: #1b5e20;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 25px;
+                font-size: 16px;
+                margin-top: 20px;
+                transition: 0.3s;
+                grid-column: span 2;
+            }
+
+            /* BUTTON HOVER */
+            button:hover {
+                background: #2e7d32;
+                transform: scale(1.05);
+            }
+
+            /* ERROR */
+            #nameError, #emailError {
+                color: red;
+                font-size: 13px;
+                grid-column: span 2;
+            }
+
+            /* SUCCESS */
+            #successMsg {
+                color: green;
+                font-weight: bold;
+                margin-top: 10px;
+            }
+
+            .review-section-intro-text{
+                color: white;
+            }
+
+            /* 🔥 PERFECT GRID FIX */
+            @media (min-width: 768px) {
+                fieldset {
+                    display: grid;
+                    grid-template-columns: 1fr 2fr; /* LABEL | INPUT */
+                    gap: 12px 20px;
+                    align-items: center;
+                }
+
+                textarea,
+                #charCount,
+                select,
+                input[type="date"],
+                input[type="datetime-local"] {
+                    grid-column: span 2;
+                }
+            }
+
+
+        </style>
+        </head>
+        <body>
+            <header>
+                <section class="header feedback-header">
+                        <nav>    
+                            <h2 class="logo-title">Climate Action</h2>
+                            <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                            <div class="nav-links">
+                                    <ul>
+                                    <li><a href="home.html">Home</a></li>
+                                    <li><a href="gallery.html">Gallery</a></li>
+                                    <li><a href="ais.html">AI Solution</a></li>
+                                    <li><a href="team.html">Team</a></li>
+                                    <li><a href="feedback.html" class="active">Feedback</a></li>
+                                    <li><a href="profile.html">User Profile</a></li>
+                                    <li><a href="sitemap.html">Sitemap</a></li>
+                                    </ul>
+                            </div>
+                        </nav>
+
+                        <!--SVG DESIGN-->
+                        <div class="custom-shape-divider-bottom">
+                            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                            </svg>
+                        </div>
+
+                        <div class="text">
+                            <h1 class="h1-colored">Feedback: Share Your Thoughts for Better Improvement</h1>
+                            <p class="para-colored">Feedback helps us understand user experiences and improve our services. It allows visitors to share suggestions, report issues, and express opinions. Your input is valuable in making our website more effective, user-friendly, and meaningful for everyone.</p>
+                            <a href="#heading-text" class="button">Learn more</a> 
+                        </div>
+                    </section>
+                </header>
+
+            
+                <main>
+                    <br>
+
+                <h1 id="heading-text">SDG Programmes & Opportunities</h1>
+                <br>
+                <div id="option-for-programes-for-feedback">
+                    <label id="label-for-feedback-start">Select What Kind of program You Like :</label>
+                    <select id="select-for-feedback-start">
+                        <option>Most Popular</option>
+                        <option>Nearest</option>
+                        <option>Student Friendly</option>
+                    </select>
+                </div>
+
+                <div class="programmes-container">
+
+                    <div class="program-card">
+                        <img src="../assets/tree-planting-image-for-feedback.jpg" alt="Tree planting">
+                        <h2>Tree Planting</h2>
+                        <p class="p-cards-para-feedback">Plant a tree today and help create a greener, healthier planet for future generations</p>
+                        <button class="button-for-feedback-cards">Join</button>
+                    </div>
+
+                    <div class="program-card">
+                        <img src="../assets/beach-cleanup-image-for-feedback.jpg" alt="Beach cleanup">
+                        <h2>Beach Cleanup</h2>
+                        <p class="p-cards-para-feedback">Remove trash today so future generations can enjoy clean and beautiful coastlines</p>
+                        <button class="button-for-feedback-cards">Join</button>
+                    </div>
+
+                    <div class="program-card">
+                        <img src="../assets/recycling-for-feedback.png" alt="Recycling">
+                        <h2>Recycling</h2>
+                        <p class="p-cards-para-feedback">Recycle your waste properly and help reduce pollution while conserving natural resources effectively</p>
+                        <button class="button-for-feedback-cards">Join</button>
+                    </div>
+
+                    <div class="program-card">
+                        <img src="../assets/for-Student-&-Community-Actions-feedback.jpeg" alt="Student & Community Actions">
+                        <h2>Student & Community Actions</h2>
+                        <p class="p-cards-para-feedback">Alone we can do so little; together we can do so much.</p>
+                        <button class="button-for-feedback-cards">Join</button>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <section class="reviews">
+                    <h1 class="review-section-intro-text">Reviews</h1>
+                    <h3 id="star-reviews-for-feedback" class="review-section-intro-text">9.4 / 10 Excellent ⭐⭐⭐⭐⭐⭐⭐⭐⭐☆</h3>
+                    <p class="review-section-intro-text">Based on 120 reviews</p>
+
+                    <div class="review-card">
+                        <h3>Great Experience</h3>
+                        <p>The programme was very well structured and easy to join from the beginning.
+                            I learned a lot about environmental protection and sustainability through practical activities.
+                            Each session was designed in a simple and understandable way for students.
+                            The organisers provided clear instructions and helpful guidance throughout the programme.
+                            I especially enjoyed the hands-on activities like tree planting and group discussions.
+                            These activities helped me understand how environmental actions work in real life.
+                            The programme also explained the importance of reducing pollution and saving resources.
+                            It made me realise how small daily actions can create a big positive impact.
+                            The environment during the programme was friendly and motivating for all participants.
+                            I was able to interact with other students and share ideas easily.
+                            It improved my teamwork skills and helped me become more confident.
+                            I also gained new knowledge about climate change and sustainability goals.
+                            The experience was both educational and enjoyable at the same time.
+                            It encouraged me to take more responsibility towards protecting nature.
+                            Overall, I would highly recommend this programme to other students. <a href="#">See more</a></p>
+                        <p>Arshad | 2026 | ⭐ 9/10</p>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>Good Initiative</h3>
+                        <p>I really enjoyed taking part in the activities and workshops provided in this programme.
+                            From the very beginning, everything was organised in a clear and structured manner.
+                            The sessions helped me improve my communication, teamwork, and leadership skills.
+                            I liked how the programme combined learning with practical environmental actions.
+                            It gave me the opportunity to work with different students and share ideas.
+                            The group tasks made the experience more interactive and engaging.
+                            I learned about recycling, energy saving, and protecting natural resources.
+                            The trainers explained everything in a simple way that was easy to understand.
+                            The programme encouraged everyone to actively participate and contribute ideas.
+                            It also made me more aware of how human activities affect the environment.
+                            I now understand the importance of sustainable living in daily life.
+                            The overall experience was both educational and enjoyable for me.
+                            It created a positive and motivating learning environment for all participants.
+                            I feel more confident in contributing to environmental initiatives in the future.
+                            I would definitely recommend this programme to other students. <a href="#">See more</a></p>
+                        <p>Atheef | 2026 | ⭐ 8/10</p>
+                    </div>
+
+                    <div class="review-card">
+                        <h3>Helpful</h3>
+                        <p>This programme helped me become much more aware of important environmental issues.
+                            It clearly explained how pollution and waste affect our planet in the long term.
+                            The activities were interactive, well planned, and easy for students to follow.
+                            I appreciated how the programme focused on real-life environmental solutions.
+                            It taught me simple but effective ways to protect the environment every day.
+                            I learned about energy conservation, recycling, and reducing plastic usage.
+                            The sessions encouraged us to think critically about environmental problems.
+                            It also showed how community actions can create meaningful change.
+                            The facilitators were supportive and always ready to help when needed.
+                            I enjoyed working in groups and sharing ideas with other participants.
+                            The programme improved my understanding of sustainability and green living.
+                            It motivated me to adopt more eco-friendly habits in my daily routine.
+                            I now feel more responsible about how my actions affect the environment.
+                            The experience was very valuable and eye-opening for my personal growth.
+                            Overall, it was a highly impactful and educational programme for me. <a href="#">See more</a></p>
+                        <p>Dulina | 2026 | ⭐ 9/10</p>
+                    </div>
+                </section>
+                <br>
+                <hr>
+                <br>
+                <section class="feedback-section">
+
+                <form id="feedbackForm">
+
+                <fieldset>
+                <legend>Personal Details</legend>
+
+                <label for="name">Full Name:</label>
+                <input type="text" id="name">
+                <span id="nameError"></span>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email">
+                <span id="emailError"></span>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone">
+
+                </fieldset>
+
+                <fieldset>
+                <legend>Feedback Details</legend>
+
+                <label for="address">Address:</label>
+                <textarea id="address"></textarea>
+
+                <label for="message">Message:</label>
+                <textarea id="message" maxlength="200"></textarea>
+                <p id="charCount">200 characters remaining</p>
+
+                <label for="program">Select Program:</label>
+                <select id="program">
+                    <option>Tree Planting</option>
+                    <option>Beach Cleanup</option>
+                    <option>Recycling</option>
+                    <option>Student & Community Actions</option>
+                </select>
+
+                <label for="date">Date:</label>
+                <input type="date" id="date">
+
+                <label for="datetime">Date & Time:</label>
+                <input type="datetime-local" id="datetime">
+
+                </fieldset>
+
+                <button type="submit">Submit Feedback</button>
+
+                <p id="successMsg"></p>
+
+                </form>
+
+                </section>
+
+                </main>
+
+
+        <!--FOOTER-->
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About Climate Action</h3>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="textcolor">Home</a></li>
+                    <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html" class="textcolor">AI Solution</a></li>
+                    <li><a href="team.html" class="textcolor">Team</a></li>
+                    <li><a href="#" class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                    <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        const message = document.getElementById("message");
+        const charCount = document.getElementById("charCount");
+
+        message.addEventListener("input", function() {
+            let remaining = 200 - message.value.length;
+            charCount.textContent = remaining + " characters remaining";
+        });
+
+        document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+
+            if (name === "") {
+                document.getElementById("nameError").textContent = "Name is required";
+                valid = false;
+            }
+
+            if (email === "") {
+                document.getElementById("emailError").textContent = "Email is required";
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById("successMsg").textContent = "Thank you for your feedback!";
+            }
+        });
+    </script>
+
+    </body>
+</html>

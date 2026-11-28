@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Profile</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+        <style>
+            /* profile page background */
+            .profile-header{
+            background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/profile_header_2.png");
+            }
+            .profile-wrapper {
+                display: flex;
+                gap: 30px;
+                margin: 25px;
+            }
+            .controls {
+                width: 280px;
+                background: rgba(255,255,255,0.6);
+                padding: 20px;
+                border-radius: 10px;
+            }
+            .output {
+                flex: 1;
+            }
+            .progress-bar {
+                background: #ddd;
+                border-radius: 20px;
+                height: 20px;
+                margin: 15px 0;
+            }
+            .progress-fill {
+                background: #4caf50;
+                width: 0%;
+                height: 100%;
+                border-radius: 20px;
+            }
+            .step-btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+                padding: 12px;
+                background: #4caf50;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            .profile-card {
+                background: rgba(255,255,255,0.6);
+                padding: 20px;
+                border-radius: 16px;
+                margin-bottom: 20px;
+                display: none;
+            }
+            .info-row {
+                margin: 8px 0;
+            }
+            .info-label {
+                font-weight: bold;
+                color: #248629;
+                display: inline-block;
+                width: 150px;
+            }
+            .step-btn-reset{
+                background: #b71c1c;
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+                padding: 12px;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+            .main-content{
+                min-height:100vh;
+            }
+            .header.home-header{
+                min-height:auto;
+            }
+            .placeholder-img{
+                margin-top: 20px;
+                max-width: 80%;
+                max-height: 200px;
+            }
+            #placeholder{
+                text-align: center;
+                padding: 50px;
+                background: rgba(255,255,255,0.4);
+                border-radius: 16px;
+                display: flex;
+                flex-direction: column; 
+                align-items: center; 
+                justify-content: center; 
+                height: 100%;
+            }
+            #placeholder p{
+                font-size: 3vw;
+                font-weight:700;
+                color:yellow;
+            }
+            #completeMsg{
+                display: none;
+                background: #4caf50;
+                color: white;
+                padding: 15px;
+                border-radius: 12px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <section class="header profile-header">
+            <nav>    
+                <h2 class="logo-title">Climate Action</h2>
+                <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AI Simulator</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html" class="active">User Profile</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!--SVG DESIGN-->
+            <div class="custom-shape-divider-bottom">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+
+            <!-- Main introduction text area -->
+            <div class="text">
+                <!-- Main heading -->
+                <h1 class="h1-colored">Your Climate Action Profile</h1>
+                <p class="para-colored">Your Climate Action Profile reflects the impact of your everyday choices on the planet. From the energy you use to the habits you build, every small action contributes to a bigger change.
+                    This space helps you understand your environmental footprint, track your efforts, and discover simple yet powerful ways to live more sustainably. Take a step forward—because protecting our planet starts with you.</p>
+                <!-- Button link -->
+                <a href="#action" class="button">Learn more</a> 
+            </div>
+
+        </section>
+
+        <main class="main-content" id="action"><br><br>
+
+            <div class="profile-wrapper">
+                <div class="controls">
+                    <h2>Build Your Profile</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">0% Complete</p>
+                    
+                    
+                    <button class="step-btn" onclick="startStep(1)">Step 1: Personal Details</button>
+                    <button class="step-btn" onclick="startStep(2)">Step 2: Climate Interests</button>
+                    <button class="step-btn" onclick="startStep(3)">Step 3: My Actions</button>
+                    <button class="step-btn-reset" onclick="resetProfile()">Reset Profile</button>
+                </div>
+
+                <div class="output">
+                    <div id="placeholder">
+                        <p>Click a step above to start!</p>
+                        <img class="placeholder-img" src="../assets/greenenergy.jpg" alt="holding a plant with hands">
+                    </div>
+                    
+                    <div id="card1" class="profile-card">
+                        <h3>Personal Details</h3>
+                        <div id="output1"></div>
+                    </div>
+                    <div id="card2" class="profile-card">
+                        <h3>Climate Interests</h3>
+                        <div id="output2"></div>
+                    </div>
+                    <div id="card3" class="profile-card">
+                        <h3>My Actions</h3>
+                        <div id="output3"></div>
+                    </div>
+                    
+                    <div id="completeMsg">
+                        🎉 Profile Complete! Thank you!
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script>
+
+            var profileData = {
+                name: null,
+                age: null,
+                location: null,
+                interest: null,
+                learning: null,
+                hours: null,
+                action: null,
+                goal: null,
+                commitment: null
+            };
+            
+            var stepDone = [false, false, false];
+            
+            // Arrays for questions 
+            var questions = [
+                [],  // index 0 unused
+                ["What is your name?", "What is your Age?", "Where do you live?(city)"],
+                ["What climate issues interests you most?", "How do you prefer to learn about climate issues?", "How many hours a week can you commit?"],
+                ["What climate actions do you already take?", "What is your main climate goal?", "What new action will you commit to?"]
+            ];
+            
+            var fieldNames = [
+                [],  // index 0 unused
+                ["name", "age", "location"],
+                ["interest", "learning", "hours"],
+                ["action", "goal", "commitment"]
+            ];
+            
+            var labels = [
+                [],  // index 0 unused
+                ["Full Name", "Age", "Living area"],
+                ["Climate Interests", "Prefered Learning Style", "Hours per Week commited"],
+                ["Current Actions", "Climate Goal", "New Commitment"]
+            ];
+            
+            // Function to start a step 
+            function startStep(step) {
+                // Loop through 3 prompts 
+                for (var i = 0; i < 3; i++) {
+                    
+                    var answer = prompt(questions[step][i] + "\n\n(Click Cancel to skip)");
+                    
+                    // If/else to check answer 
+                    if (answer !== null && answer !== "") {
+                        // Using dot notation to access object property 
+                        profileData[fieldNames[step][i]] = answer;
+                    }
+                }
+                
+                // Check if an y answer was given
+                var hasAnswer = false;
+                for (var i = 0; i < 3; i++) {
+                    var fieldName = fieldNames[step][i];
+                    if (profileData[fieldName] !== null) {
+                        hasAnswer = true;
+                    }
+                }
+                
+                // Update step status
+                if (hasAnswer) {
+                    stepDone[step - 1] = true;
+                }
+                
+                // Update display
+                showCard(step);
+                updateProgress();
+                
+                // Hide placeholder
+                document.getElementById("placeholder").style.display = "none";
+            }
+            
+            // Function to show profile card 
+            function showCard(step) {
+                var outputDiv;
+                var cardDiv;
+                
+                // If/else to select correct div 
+                if (step === 1) {
+                    outputDiv = document.getElementById("output1");
+                    cardDiv = document.getElementById("card1");
+                } else if (step === 2) {
+                    outputDiv = document.getElementById("output2");
+                    cardDiv = document.getElementById("card2");
+                } else {
+                    outputDiv = document.getElementById("output3");
+                    cardDiv = document.getElementById("card3");
+                }
+                
+                var html = "";
+                
+                // Loop through fields 
+                for (var i = 0; i < 3; i++) {
+                    var fieldName = fieldNames[step][i];
+                    var value = profileData[fieldName];
+                    
+                    if (value !== null) {
+                        // String concatenation (Lecture 7, Slide 15)
+                        html = html + '<div class="info-row">' +
+                                    '<span class="info-label">' + labels[step][i] + ':</span>' +
+                                    '<span>' + value + '</span>' +
+                                '</div>';
+                    }
+                }
+                
+                if (html === "") {
+                    html = "<p><em>All answers skipped. Click the step again to add info.</em></p>";
+                }
+                
+                // innerHTML to change content 
+                outputDiv.innerHTML = html;
+                
+                // Show the card (change style.display)
+                cardDiv.style.display = "block";
+            }
+            
+            // Function to update progress bar 
+            function updateProgress() {
+                var doneCount = 0;
+                
+                for (var i = 0; i < 3; i++) {
+                    if (stepDone[i]) {
+                        doneCount++;
+                    }
+                }
+                
+                var percent = Math.round((doneCount / 3) * 100);
+                
+                // Change style using DOM 
+                document.getElementById("progressFill").style.width = percent + "%";
+                document.getElementById("progressText").innerHTML = percent + "% Complete (" + doneCount + "/3 steps)";
+                
+                // Show completion message
+                if (stepDone[0] && stepDone[1] && stepDone[2]) {
+                    document.getElementById("completeMsg").style.display = "block";
+                }
+            }
+            
+            // Reset function using confirm()
+            function resetProfile() {
+                // confirm() returns true if OK, false if Cancel
+                var confirmed = confirm("Are you sure you want to reset your profile? All data will be lost.");
+                
+                if (confirmed) {
+                    // Reset all data to null 
+                    for (var key in profileData) {
+                        profileData[key] = null;
+                    }
+                    
+                    // Reset step tracking
+                    for (var i = 0; i < 3; i++) {
+                        stepDone[i] = false;
+                    }
+                    
+                    // Clear all output divs using innerHTML 
+                    document.getElementById("output1").innerHTML = "";
+                    document.getElementById("output2").innerHTML = "";
+                    document.getElementById("output3").innerHTML = "";
+                    
+                    // Hide all cards
+                    document.getElementById("card1").style.display = "none";
+                    document.getElementById("card2").style.display = "none";
+                    document.getElementById("card3").style.display = "none";
+                    
+                    // Reset progress bar 
+                    document.getElementById("progressFill").style.width = "0%";
+                    document.getElementById("progressText").innerHTML = "0% Complete";
+                    
+                    // Show placeholder
+                    document.getElementById("placeholder").style.display = "block";
+                    
+                    // Hide completion message
+                    document.getElementById("completeMsg").style.display = "none";
+                }
+            }
+        </script>
+
+        <!--FOOTER-->
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About Climate Action</h3>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="textcolor">Home</a></li>
+                    <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html" class="textcolor">AI Simulator</a></li>
+                    <li><a href="team.html" class="textcolor">Team</a></li>
+                    <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                    <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+    </body>
+</html>

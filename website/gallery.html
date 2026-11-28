@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gallery</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+        <style>
+            /* gallery page background */
+            .gallery-header{
+            background-image:linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url("../assets/colourful.jpg");
+            }
+            /* ===== Student_1 Gallery CSS ===== */
+            .gallery-container{
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:center;
+                gap:25px;
+                padding:50px;
+                background-color: #1e401e;
+            }
+
+            .gallery-item {
+                width:260px;
+                cursor:pointer;
+                text-align:center;
+                background:rgb(109, 226, 150);
+                border-radius: 15px;
+                padding: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                transition: 0.3s;
+            }
+
+            .gallery-item:hover {
+                transform: scale(1.05);
+                border-color: #006400;
+            }
+
+            /* Image Styling */
+            .gallery-item img{
+                width:100%;
+                height:180px;
+                object-fit:cover;
+                border-radius:12px;
+                transition:all 0.4s ease;
+            }
+
+            /* Hover Effects */
+            .gallery-item:hover img{
+                transform:scale(1.1);
+                filter:brightness(70%);
+            }
+
+            .gallery-item p{
+                margin-top:10px;
+                font-weight:bold;
+            }
+
+           /* MODAL BACKGROUND */
+            .modal{
+                display:none;
+                position:fixed;
+                z-index:1000;
+                left:0;
+                top:0;
+                width:100%;
+                height:100%;
+                background:rgba(0,0,0,0.7);
+                opacity:0;
+                transition:opacity 0.4s ease;
+            }
+
+            /* Show modal */
+            .modal.show{
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                opacity:1;
+            }
+
+            /* MODAL BOX */
+            .modal-content{
+                background:rgb(140, 207, 92);
+                width:60%;
+                padding:20px;
+                border-radius:12px;
+                text-align:center;
+                transform:scale(0.7);
+                transition:transform 0.4s ease;
+            }
+
+
+            /* Zoom in */
+            .modal.show .modal-content{
+                transform:scale(1);
+            }
+
+            /* Image */
+            .modal img{
+                width:100%;
+                max-height:300px;
+                object-fit:cover;
+                border-radius:10px;
+            }
+
+            /* Close Button */
+            .close-btn{
+                float:right;
+                font-size:22px;
+                cursor:pointer;
+                color:red;
+            }
+
+            /* Theme */
+            .dark-mode{
+                background:#28471f;
+                color:rgb(236, 213, 14);
+            }
+            .dark-mode p {
+                color: #ffffff;
+            }
+            .serif,
+            .serif * {
+                font-family: "Times New Roman", "Times", "serif";
+            }
+            .text{
+                color:#fff;
+                position:absolute;
+                top:50%;
+                left:50%;
+                transform:translate(-50%,-50%);
+                text-align:center;
+                margin:10px 0 40px;
+                font-size:62px;
+            }
+        </style>
+    </head>
+    <body>
+        <section class="header gallery-header">
+            <nav> 
+                <h2 class="logo-title">Climate Action</h2>
+                <a href="home.html"><img src="../assets/earth_2.gif" class="gif-size" alt="Gif of Earth"></a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html" class="active">Gallery</a></li>
+                        <li><a href="ais.html">AI Simulator</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html">User Profile</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!--SVG DESIGN-->
+            <div class="custom-shape-divider-bottom">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+            
+
+        <div class="text">
+            <h1 class="h1-colored">Interactive Climate Gallery</h1>
+            <p class="para-colored">The Gallery Page presents visual examples of climate action and environmental protection. Each image highlights how individuals and communities can take action to reduce climate change. Through interactive features, users can explore these ideas in more detail and understand their impact.</p>
+            <!-- Button link -->
+                <a href="#action" class="button">Let's Explore</a> 
+        </div>
+
+        </section>
+
+        <!-- GALLERY -->
+        <section class="gallery-container" id="action">
+
+            <div class="gallery-item" onclick="openModal('tree')">
+                <img src ="../assets/Tree-planting.jpg" alt="Tree Planting">
+                <p>Tree Planting</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('air')">
+                <img src ="../assets/Air-Pollution.png" alt="Air Pollution Awareness">
+                <p>Air Pollution Awareness</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('urban')">
+                <img src="../assets/GreenSpaces-copy.jpg" alt="Urban Green Spaces">
+                <p>Urban Green Spaces</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('transport')">
+                <img src="../assets/Trans.jpg" alt="Transport">
+                <p>Sustainable Transport</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('wild')">
+                <img src="../assets/wildlife.webp" alt="Wildlife Conservation">
+                <p>Wildlife Conservation</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('effect')">
+                <img src ="../assets/climate-change-effects.jpg" alt="Climate Change Effects">
+                <p>Climate Change Effects</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('agriculture')">
+                <img src="../assets/organic-farmer-working-community-based-farm-greenhouse-france.webp" alt="Sustainable Agriculture">
+                <p>Sustainable Agriculture</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('water')">
+                <img src ="../assets/water-ini.jpg" alt="Clean Water Initiatives">
+                <p>Clean Water Initiatives</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('energy')">
+                <img src="../assets/energy-conversation.jpg" alt="Energy Conservation at Home">
+                <p>Energy Conservation at Home</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('carbon')">
+                <img src ="../assets/AdobeStock_461022701-scaled-qee6kyl95n579iz20jbaxp96g5yl9skbiaxoal1n5k.jpeg" alt="Carbon Footprint Awareness">
+                <p>Carbon Footprint Awareness</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('foodwaste')">
+                <img src ="../assets/Food-Waste-Reduction.png" alt="Food Waste Reduction">
+                <p>Food Waste Reduction</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('greentransport')">
+                <img src ="../assets/Green-Transportation-Innovations.png" alt="Green Transportation Innovations">
+                <p>Green Transportation Innovations</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('climateeducation')">
+                <img src="../assets/Climate-Workshops.jpg" alt="Climate Education & Workshops">
+                <p>Climate Education & Workshops</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('carbontravel')">
+                <img src ="../assets/Carbon-Neutral-Travel.jpg" alt="Carbon-Neutral Travel">
+                <p>Carbon-Neutral Travel</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('eco')">
+                <img src ="../assets/Eco-Innovative-Architecture.jpg" alt="Eco-Innovative Architecture">
+                <p>Eco-Innovative Architecture</p>
+            </div>
+
+            <div class="gallery-item" onclick="openModal('innowater')">
+                <img src ="../assets/Innovative-Water-Management.jpg" alt="Innovative Water Management">
+                <p>Innovative Water Management</p>
+            </div>
+
+        </section>
+
+        <!-- MODAL -->
+        <div class="modal" id="modal">
+
+            <div class="modal-content" id="modalContent">
+
+                <span class="close-btn" onclick="closeModal()">❌</span>
+
+                <img id="modalImg">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc"></p>
+
+                <button onclick="toggleTheme()">Change Theme 🎨</button>
+                <button onclick="toggleFont()">Change Font 🔤</button>
+
+            </div>
+        </div>
+
+        <!-- JS INSIDE HTML -->
+        <script>
+
+            const galleryData = {
+                tree: {
+                    src:"../assets/Tree-planting.jpg",
+                    title: "Tree Planting",
+                    desc: "Tree planting helps absorb carbon dioxide, produce oxygen, and restore ecosystems. It is one of the simplest yet most powerful climate actions."
+                },
+                air: {
+                    src: "../assets/Air-Pollution.png",
+                    title: "Air Pollution",
+                    desc: "Highlights the harmful effects of air pollution and initiatives to reduce emissions"
+                },
+                urban: {
+                    src: "../assets/GreenSpaces-copy.jpg",
+                    title: "Urban Green Spaces",
+                    desc: "Shows how adding greenery in urban areas improves air quality and wellbeing."
+                },
+                transport: {
+                    src: "../assets/trans.jpg",
+                    title: "Sustainable Transport",
+                    desc: "Using bicycles or public transport reduces carbon emissions and improves environmental health."
+                },
+                wild:{
+                    src:"../assets/wildlife.webp",
+                    title:"Wildlife Conservation",
+                    desc:"Illustrates the importance of preserving biodiversity and natural habits."
+                },
+                effect:{
+                    src:"../assets/climate-change-effects.jpg",
+                    title:"Climate Change Effects",
+                    desc:"Visualizes the real-world effects of global warming and the need for urgent action."
+
+                },
+                agriculture:{
+                    src:"../assets/organic-farmer-working-community-based-farm-greenhouse-france.webp",
+                    title:"Sustainable Agriculture",
+                    desc:"Highlights eco-friendly farming practices that conserve resources and reduce carbon footprint."
+                },
+                water:{
+                    src:"../assets/water-ini.jpg",
+                    title:"Clean Water Initiatives",
+                    desc:"Shows how improving water management reduces pollution and promotes health."
+                },
+                energy:{
+                    src:"../assets/energy-conversation.jpg",
+                    title:"Energy Conservation at Home",
+                    desc:"Demonstrates how renewable energy reduces dependence on fossil fuels and lowers greenhouse gas emissions."
+                },
+                carbon:{
+                    src:"../assets/AdobeStock_461022701-scaled-qee6kyl95n579iz20jbaxp96g5yl9skbiaxoal1n5k.jpeg",
+                    title:"Carbon Footprint Awareness",
+                    desc:"Educates viewers on reducing their personal and collective carbon footprint."
+
+                },
+                foodwaste:{
+                    src:"../assets/Food-Waste-Reduction.png",
+                    title:"Food Waste Reduction",
+                    desc:"Demonstrates how minimizing food waste contributes to sustainability."
+                },
+                greentransport:{
+                    src:"../assets/Green-Transportation-Innovations.png",
+                    title:"Green Transportation Innovations",
+                    desc:"Explores innovations reducing transport-related emissions."
+                },
+                climateeducation:{
+                    src:"../assets/Climate-Workshops.jpg",
+                    title:"Climate Education & Workshops",
+                    desc:"Shows how education empowers communities to act on climate issues."
+                },
+                carbontravel:{
+                    src:"../assets/Carbon-Neutral-Travel.jpg",
+                    title:"Carbon-Neutral Travel",
+                    desc:"Explores ways to reduce emissions from global transportation."
+                },
+                eco:{
+                    src:"../assets/Eco-Innovative-Architecture.jpg",
+                    title:"Eco-Innovative Architecture",
+                    desc:"Shows how architecture can reduce energy consumption and carbon footprint."
+                },
+                innowater:{
+                    src:"../assets/Innovative-Water-Management.jpg",
+                    title:"Innovative Water Management",
+                    desc:"Highlights sustainable approaches to water conservation amid climate change."
+                }
+
+
+                
+            };
+
+            // OPEN MODAL
+            function openModal(id){
+                const modal = document.getElementById("modal");
+
+                document.getElementById("modalImg").src = galleryData[id].src;
+                document.getElementById("modalTitle").innerText = galleryData[id].title;
+                document.getElementById("modalDesc").innerText = galleryData[id].desc;
+
+                modal.classList.add("show");
+            }
+
+            // CLOSE MODAL
+            function closeModal(){
+                document.getElementById("modal").classList.remove("show");
+            }
+
+            // CLOSE OUTSIDE
+            window.onclick = function(e){
+                const modal = document.getElementById("modal");
+                if(e.target === modal){
+                    closeModal();
+                }
+            }
+
+            // THEME SWITCH
+            function toggleTheme(){
+                document.getElementById("modalContent").classList.toggle("dark-mode");
+            }
+
+            // FONT SWITCH
+            function toggleFont(){
+                document.getElementById("modalContent").classList.toggle("serif");
+            }
+
+        </script>
+
+        <!--FOOTER-->
+        <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-about">
+                        <h3>About Climate Action</h3>
+                        <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+                    </div>
+
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="home.html" class="textcolor">Home</a></li>
+                            <li><a href="#" class="textcolor">Gallery</a></li>
+                            <li><a href="ais.html" class="textcolor">AI Simulator</a></li>
+                            <li><a href="team.html" class="textcolor">Team</a></li>
+                            <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                            <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                            <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-links">
+                        <h3>Page Editor</h3>
+                        <ul>
+                            <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                            <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                            <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                            <li><a href="pageEditor_ST4.html" class="textcolor">Student 4 Page-Editor</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-links">
+                        <h3>Validation Page</h3>
+                        <ul>
+                            <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                            <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                            <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                            <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-social">
+                        <h3>Follow Us</h3>
+                        <div class="social-icons">
+                        
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Climate Action. All rights reserved.</p>
+                </div>
+        </footer>
+    </body>
+</html>

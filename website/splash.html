@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Splash</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <!-- AUTO REDIRECT (4 seconds) -->
+        
+        <meta http-equiv="refresh" content="4; url=home.html">
+        
+
+        <style>
+            h1{
+                color: yellow;
+                font-size: 80px;
+                margin-top: 0px;
+            }
+            p{
+                color:#6fc865;
+                font-size: 25px;
+            }
+            .gif{
+                width:200px;
+                height:200px;
+            }
+            .our-team{
+                color: yellow;
+            }
+            .our-team-bolded{
+                font-weight: bold;
+            }
+            /* FULL SCREEN BACKGROUND */
+            .splash-body{
+                margin:0;
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                text-align:center;
+
+                /* Background image */
+                background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("../assets/holding_earth_2.jpg");
+
+                background-size:cover;
+                background-position:center;
+
+                color:white;
+                font-family:Verdana, Geneva, Tahoma, sans-serif;
+            }
+
+            /* MAIN BOX */
+            .splash-container{
+                max-width:700px;
+            }
+
+            /* GROUP MEMBERS */
+            .members{
+                margin-bottom:25px;
+                font-size:14px;
+            }
+
+            /* LOADING SPINNER */
+            .loader{
+                border:6px solid #ccc;
+                border-top:6px solid #4CAF50;
+                border-radius:50%;
+                width:50px;
+                height:50px;
+                margin:20px auto;
+
+                animation:spin 1s linear infinite;
+            }
+
+            @keyframes spin{
+                0%{ transform:rotate(0deg); }
+                100%{ transform:rotate(360deg); }
+            }
+
+            /* COUNTDOWN */
+            #countdown{
+                font-size:18px;
+                margin-top:10px;
+                color: #6fc865;
+            }
+
+            /* SKIP BUTTON */
+            .skip-btn{
+                margin-top:20px;
+                padding:10px 20px;
+                border:none;
+                background:#4CAF50;
+                color:white;
+                font-weight:bold;
+                cursor:pointer;
+                border-radius:5px;
+            }
+
+            .skip-btn:hover{
+                background:#2e7d32;
+            }
+
+            
+        </style>
+    </head>
+
+    <body class="splash-body">
+
+        <div class="splash-container">
+            <!-- WEBSITE TITLE -->
+
+            <img src="../assets/earth_2.gif" alt="Gif of Earth" class="gif">
+
+            <h1>Climate Action</h1>
+
+            <!-- MISSION -->
+            <p>
+                Our mission is to raise awareness about climate change and inspire individuals to protect our planet.
+            </p>
+
+            <!-- GROUP MEMBERS -->
+            <p>
+                <span class="our-team">Our Team</span><br>
+                <span class="our-team-bolded">Arshad Ansar | Dulina Hesara | Kavishan Gajananan | Atheef Rayees</span>
+            </p>
+
+            <!-- LOADER -->
+            <div class="loader"></div>
+
+            <!-- COUNTDOWN -->
+            <p id="countdown">Entering site in 4...</p>
+
+            <!-- SKIP BUTTON -->
+            <button class="skip-btn" onclick="skipPage()">Skip Intro</button>
+        </div>
+
+        <script>
+        /* COUNTDOWN TIMER */
+        let timeLeft = 4;
+        let countdown = document.getElementById("countdown");
+        let timer = setInterval(function(){
+            timeLeft--;
+
+            if(timeLeft > 0){
+                countdown.innerText = "Entering site in " + timeLeft + "...";
+            }
+            if(timeLeft === 0){
+                clearInterval(timer);
+            }
+        },1000);
+
+        /* SKIP BUTTON FUNCTION */
+        function skipPage(){
+            clearInterval(timer); // stop countdown
+            window.location.href = "home.html";
+        }
+        </script>
+    </body>
+</html>

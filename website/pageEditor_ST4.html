@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Page Editor Student 4 - P.A.D.H Jayasinghe</title>
+        <link rel="icon" type="image/png" href="../assets/Logo.png">
+        <link rel="stylesheet" href="../css/style.css"> <!-- External CSS link -->
+
+    </head>
+    <body>
+    
+        <div class="header content-header">
+            <!-- Navigation bar -->
+            <nav>
+                <!-- Website title / logo text -->
+                <h2 class="logo-title">Climate Action</h2>
+                <!-- Logo image that links to home page -->
+                <a href=""></a>
+                <!-- Navigation menu links -->
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="ais.html">AI Solution</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="profile.html">User Profile</a></li>
+                        <li><a href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <header class="content-top-banner">
+                <h1>P.A.D.H Jayasinghe, ECOFY, User profile + Sitemap</h1>
+            </header>
+
+            <div class="container-page-editor">
+                <!-- Main content area -->
+                <main class="main-page-editor">
+
+            <!-- Update those first three sections for the pages you were responsible to implement -->
+
+            <section class="section-page-editor" id="profile">
+                <h2 id="home" class="h2-page-editor">User profile</h2>
+                <h3 class="h3-page-editor">Technical Description</h3>
+                <p class="p-page-editor">The User Profile page implements an interactive, step-by-step profile building system that collects user information through
+                     JavaScript prompts rather than traditional HTML forms. This approach aligns with the coursework requirement to demonstrate JavaScript-driven 
+                     interaction while progressively building and displaying a user profile. The page focuses on climate action themes, collecting personal details,
+                      climate interests, and environmental actions that users plan to take.
+                    <br><br>
+                    The user profile page follows the shared website template, incorporating the standard header with navigation bar, a main content area, and a footer with required links.
+                    Within the main content area, a profile-wrapper container creates a two-column layout using CSS Flexbox. The left column contains control buttons and a progress 
+                    indicator, while the right column displays the dynamic profile output cards. Three hidden profile cards (card1, card2, card3) are initially set to display: none 
+                    and become visible as users complete each step. A placeholder div welcomes users and encourages them to begin the profile creation process.
+                    <br><br>
+                    The profile data is stored in a JavaScript object named profileData containing nine properties organized across three categories: personal details (name, age, location),
+                    climate interests (interest, learning, hours), and actions (action, goal, commitment). An array called stepDone tracks which of the three steps have been completed, 
+                    storing boolean values for each. Three parallel arrays manage the user interface: questions contains the prompt text displayed to users for each field, fieldNames 
+                    maps each prompt to the corresponding profileData property name, and labels stores the display labels shown in the output cards. This structured approach allows
+                    the code to loop through fields efficiently without repetitive coding
+                    <br><br>
+                    When a user clicks a step button, the startStep(step) function executes. It loops three times, displaying JavaScript prompt() dialogs to collect information.
+                    Each prompt includes the question text and a reminder that clicking Cancel skips that question. Valid answers are stored in the profileData object using the
+                    corresponding property from the fieldNames array. After collecting all three prompts, the function checks if any answers were provided. If at least one answer was
+                    given, the corresponding stepDone entry is set to true. The function then calls showCard(step) to display the profile card and updateProgress() to refresh the
+                    progress indicator, finally hiding the placeholder div.<br><br>
+
+                    The showCard(step) function generates HTML content dynamically based on the stored profileData. Using conditional logic, it selects the appropriate output div and 
+                    card div for the given step. It then constructs an HTML string by looping through the three fields, concatenating a div element containing a label from the labels 
+                    array and the stored value for each field where a value exists. If no answers were provided, a message prompts the user to add information. The generated HTML is
+                    inserted into the output div using innerHTML.<br><br>
+
+                    The updateProgress() function calculates completion percentage by counting true values in stepDone, dividing by three, and multiplying by 100. The progress bar fill
+                    width updates using DOM manipulation, while the progress text shows both the percentage and step count (e.g., "66% Complete (2/3 steps)"). When all three steps are
+                    completed, the completion message div becomes visible, displaying a congratulatory message. This real-time feedback provides clear visual confirmation of progress.<br>
+
+                </p> 
+                    
+                <h3 class="h3-page-editor">Accessibility</h3>
+                <p class="p-page-editor">For accessibility the page implements several practices to make it usable
+                and understandable for a wider range of users, including those with disabilities. The page uses appropriate
+                semantic HTML tags such as section, header,nav,main,footer.Semantic elements help screen readers understand the structure of the page, 
+                allowing users to navigate it more easily. The images used include proper alt text which provides a textual description of the  
+                image ensuring visually impaired users can still understand the content conveyed by images. This page also implements
+                readable color contrasts ensuring text is readable by users with color vision deficiencies.
+                Descriptive prompts and instructions are also implemented by clear prompt asking the user for input. Additionally, if a user skips a step, 
+                the card displays a message “All answers skipped. Click the step again to add info"
+                ensuring guidance is always provided. Responsive and scalable text is used throughout the page, which scales with viewport width
+                improving readability on different screen sizes and for users with low vision.
+                </p>
+                    
+                <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                <p class="p-page-editor"><a href="validation_ST4.html#profile">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                <h3 class="h3-page-editor">Link to the page</h3>
+                <p class="p-page-editor"><a href="profile.html" target="_blank">Link to the User Profile Page.</a></p>
+            </section>
+
+            <section class="section-page-editor" id="sitemap">
+                <h2 id="gallery" class="h2-page-editor">Sitemap Page</h2>
+                <h3 class="h3-page-editor">Technical Description</h3>
+                <p class="p-page-editor">The Sitemap page follows the shared HTML template to maintain consistency across the website. 
+                    The header contains the navigation bar with an active state indicator for the current page, implemented using the active CSS class. 
+                    The main content area holds the SVG sitemap diagram, while the footer includes links to the Page Editor and Validation pages,
+                    along with student identification.<br>
+                    The sitemap is created entirely using Scalable Vector Graphics (SVG). The SVG diagram visually represents the website hierarchy using rectangular nodes connected by lines.
+                    Each node corresponds to a specific page, with the current page (Sitemap) distinguished by a darker green fill color to provide visual context.The SVG structure 
+                    includes three types of elements: &lt;rect&gt; elements form the clickable boxes representing each page, &lt;text&lt; elements provide visible labels, and &gt;line&gt; elements 
+                    create the connecting branches that show parent-child relationships. The layout follows a logical top-down hierarchy, starting with the Splash Screen, flowing 
+                    through the Home page, branching to main pages (Gallery, AI Solution, Feedback), then to secondary pages (Team, Profile, Sitemap), and finally to the content, 
+                    editor, and validation pages for all four students.
+                </p> 
+
+                <h3 class="h3-page-editor">Accessibility</h3>
+                <p class="p-page-editor">The Sitemap page is fully navigable using only the keyboard, accommodating users with motor impairments who cannot use a mouse
+                    . Every interactive node in the SVG sitemap includes the tabindex="0" attribute, making each link focusable using the Tab key. Users can tab through 
+                    all twenty sitemap nodes in a logical hierarchical order, from the Splash Screen down to the final validation pages. 
+                    <br>
+                    Blind and visually impaired users rely on screen readers to understand web content. Each &lt;a&gt; tag in the sitemap includes a descriptive aria-label attribute,
+                    such as "Go to Home page" or "Go to Student 4 Validation page." When a screen reader user tabs to a link, the software announces the ARIA label instead
+                    of reading the underlying SVG code. This provides meaningful context, allowing users to understand exactly where each link will take them.<br>
+
+                    All text maintains suffiecient color constrasts to meet proper accessibility standards. Green rectangles contain white text for highcontrast to 
+                    help visually demanding people to see text properly.
+                </p>
+
+                <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                <p class="p-page-editor"><a href="validation_ST4.html#sitemap">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+
+                        
+                <h3 class="h3-page-editor">Link to the page</h3>
+                <p class="p-page-editor"><a href="sitemap.html" target="_blank">Link to the Sitemap Profile Page.</a></p>
+            </section>
+
+            <section class="section-page-editor" id="content">
+                <h2 id="content" class="h2-page-editor">Content Page</h2>
+                <h3 class="h3-page-editor">Technical Description</h3>
+                <p class="p-page-editor">The content page is developed using HTML5 to create a clear and semantic structure, and the global css is used to 
+                            mantain the same agreed color themes/template throughout the website.The page stars with the standard HTML document structure,
+                            while ensuring compatibility across different devices using meta viewport tag. The page includes the standard header with the navigation bar and proper styling,text which is
+                            used throughout the whole website. The main content of the page is divided into individual sections using the section tag,
+                            ensuring a clean layout. The content page also includes a navigation sidebar, which displays all the content sections
+                            topics to the user and allowing the user to click and go to any content section they prefer. There is also a Go to top button implemented, ensuring the content page has a easy to use layout
+                            for the user. The content inside the sections follow a very decent hierarchal layout, using appropriate heading tags and paragraph tags ensuring the content is properly organized and structured.
+                            The page also uses the standard footer used across the whole website, ensuring a constant layout.</p> 
+
+                <h3 class="h3-page-editor">Accessibility</h3>
+                <p class="p-page-editor">The content page incorporates several accessibility practices to ensure it is usable for a wide range of users, including those who require assisitve technologies.
+                             Semantic HTML elements such as nav,main, section, header, footer are used to clearly define the structure of the page, allowing screen readers to interpret and
+                            navigate the content efficiently even for users with disabilties. Each section is also assigned unique `id` attributes (e.g., `#introduction`, `#energy-sources`), which are linked through the sidebar navigation, enabling
+                            quick keyboard navigation and improving usability for users. Images throughout the page include meaningful `alt` text descriptions, ensuring that visually
+                            impaired users can understand the visual content implied by the images. Additionally, headings (h1,h2,h3,h4) are used in a logical hierarchy to organise information clearly, making it easier for both
+                            users and assistive technologies to follow the content flow throughout. The use of standard interactive elements such as anchor links ensures keyboard accessibility.
+                            Overall, the page design focuses on clarity, structure, and navigability, which are key principles of user friendly web developments practices.</p>
+
+                <h3 class="h3-page-editor">Link to the validation page</h3> <!-- Update the path to link the Page Editor with the splash page -->
+                <p class="p-page-editor"><a href="validation_ST4.html#content">Include a link to the validation page</a>, use the marker to jump to the corresponding section of the validation page.</p> <!-- Update the path to link the Page Editor with the validation page and make it jump to the marker that contains a snapshot for the splash page -->
+ 
+                <h3 class="h3-page-editor">Link to the page</h3>
+                <p class="p-page-editor"><a href="content.html">Link to the Content Page.</a></p>
+            </section>
+
+            <section class="section-page-editor">
+                <h2 id="challenge" class="h2-page-editor"> Challenges and Lessons Learned</h2>
+                <p class="p-page-editor"><b>Challenges -</b>When making the individual websites, the main challenge i faced was 
+                to making sure that my individual pages manitained the same theme and layout as agreed upon for the whole website. 
+            This included making sure the navigation bar, footer, theme all looked the same as the agreed upon for the 
+        whole website.
+    <br><br>
+For the User profile page the main challenge i faced was building the javascript part of the webpage. I had to work numerous hours
+to build a accurately working javascript logic and code for the page required actions. Using flex properties 
+to align the control/progress box and the content displaying area was also quite tricky and required some attempts to get it right.
+<br>
+When building the Sitemap the main challenge I faced was developing the webpage according to the same layout/color themes of the whole website.
+Sketching a proper structure on how the sitemap should look like also took quite some time, as I had to ensure that the structure I choose would fit on the page properly
+without overshooting any of the page area.<br><br>
+<b>Lessons learned -</b> By doing this coursework the main thing I learned was the value of time management. Most of the problems that happened in the coursework
+resulted in having poor time management. Another important thing i leanrd was the importance of having accessiblity in a webpage. Humans are all not the same and as 
+imerging future IT professionals, we have to learn to make our products and creations accessible to everyone. Also I leanred the value of writing properly structured code,
+as I faced a lot of hurdles debugging my initial prototype code blocks due to not having a clean, flow like structure.
+</p> 
+            </section>
+
+            <section class="section-page-editor">
+                <h2 id="compliance" class="h2-page-editor"> Compliance</h2>
+                <p class="p-page-editor">The web pages developed for this project are compliant with JANET regulations governing web page publication. All content used 
+                    in the website is appropriate for an educational environment and does not include any offensive, illegal, or harmful material. Images used throughout
+                     the pages have been properly referenced, ensuring respect for copyright and proper academic use of online resources.
+
+                 In terms of accessibility and usability, the pages are structured using semantic HTML elements such as header, nav, section, and footer, which improve screen
+              reader compatibility and navigation. The pages are designed to be user-friendly, ensuring that content can be accessed by people with accessibility issues.
+
+               The website also validates various data protection laws. No sensitive personal data is collected and send to any other place.For example All data collected
+                in the user profile page stays in the user profile page and the user can easily delete the information by using the reset button.
+               </p>         
+            </section>
+
+            <section class="section-page-editor">
+                <h2 id="group" class="h2-page-editor"> Group Meetings and Individual Contribution Log</h2>
+                        <table>
+                                <thead>
+                                    <tr>
+                                        <th colspan="6">Group Meetings and Contribution Log</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Meeting</th>
+                                        <th>Date &amp; Time</th>
+                                        <th>Format</th>
+                                        <th>Objective</th>
+                                        <th>Attended</th>
+                                        <th>Your Individual Contribution</th>
+                                    </tr>
+                                </thead>
+                                
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>7 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Agree SDG and assign roles</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to take responsibility for the User Profile and Sitemap Page.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>2</td>
+                                        <td>11 MAR 2026</td>
+                                        <td>Face-to-Face</td>
+                                        <td>Review Home Page design</td>
+                                        <td>No</td>
+                                        <td>I reviewed meeting notes and followed up with tasks.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>3</td>
+                                        <td>14 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Assign Content Page topic</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to take responsibility for developing the content for my assigned topic.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>4</td>
+                                        <td>24 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and assign individual page</td>
+                                        <td>Yes</td>
+                                        <td>I agreed to begin work on the User Profile and Sitemap Page.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>5</td>
+                                        <td>26 Mar 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and assign individual page</td>
+                                        <td>Yes</td>
+                                        <td>I continued working on my User profile and Sitemap page, closing in on finalization and validation of the pages.</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>6</td>
+                                        <td>29 March 2026</td>
+                                        <td>Online</td>
+                                        <td>Progress Review and submission</td>
+                                        <td>Yes</td>
+                                        <td>Finalized all assigned tasks</td>
+                                    </tr>
+                                
+                                </tbody>
+                                
+                            </table>
+                    
+            </section>
+
+            <section class="section-page-editor">
+                <h2 id="ref" class="h2-page-editor">References</h2>
+                <p class="p-page-editor">Provide links to resources you used following a consistent format (e.g., APA, MLA, or a simplified style). For example:<br><br>
+                    <ul class="ref">
+                        <li>Benoît Deschasaux. (n.d.). An image of a solar farm. Available at: <a href="https://unsplash.com/photos/a-large-field-with-a-bunch-of-windmills-in-the-background-sy4v8aDAjTE">
+                        https://unsplash.com/photos/a-large-field-with-a-bunch-of-solar and windmills-in-the-background</a>
+                            (Accessed: 29 March 2026).</li>
+                        <li>American Public Power Association. (n.d.). An image of a Hydropower dam. Available at: <a href="https://unsplash.com/photos/water-dam-under-white-and-blue-skies-FUeb2npsblQ">https://unsplash.com/photos/water-dam-under-white-and-blue-skies</a> (Accessed: 29 March 2026).</li>
+                        <li>American public power Association. (n.d). An image of solar panels under the sun. Available at: <a href="https://unsplash.com/photos/solar-panels-on-green-field-513dBrMJ_5w">https://unsplash.com/photos/solar-panels-on-green-field</a>(Accessed: 29 March 2026).</li>
+                        <li>Noah Buscher.(n.d). An image of a person holding a plant. Available at: <a href="https://unsplash.com/photos/green-plant-x8ZStukS2PM">https://unsplash.com/photos/green-plant</a>(Accessed: 29 March 2026)</li>
+                        <li>Marco oriolesi.(n.d). An image of a parliament session in action. Available at: <a href="https://unsplash.com/photos/birds-eye-view-of-sitting-on-bench-while-discussion-wqLGlhjr6Og">https://unsplash.com/photos/birds-eye-view-of-sitting-on-bench-while-discussion</a>(Accessed: 29 March 2026).</li>
+                        <li>Frederick Doershem. (n.d) An image of a floating photovoaltaic system. Available at: <a href="https://www.istockphoto.com/photo/aerial-view-of-large-scale-floating-photovoltaic-system-installed-on-a-reservoir-gm2261028464-673887011?utm_source=unsplash&utm_medium=affiliate&utm_campaign=srp_photos_bottom&utm_content=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Ffloating-solar-farm&utm_term=floating+solar+farm%3A%3A%3A%3A59fc82fd-e2f5-442d-89bd-8794d9835907"
+                        >https://www.istockphoto.com/photo/aerial-view-of-large-scale-floating-photovoltaic-system-installed-on-a-reservoir</a>(Accessed: 29 March 2026)</li>
+                        <li>The Renewable Energy Institute. (2025). <em>The Importance of Renewable Energy for the Future</em>. Available at: <a href="https://www.renewableinstitute.org/the-importance-of-renewable-energy-for-the-future/">https://www.renewableinstitute.org/the-importance-of-renewable-energy-for-the-future/</a> (Accessed: 29 March 2026).</li>
+                        <li>Tabibi, A. (2024). <em>The Importance of Renewable Energy Sources</em>. Available at: <a href="https://green.org/energy/the-importance-of-renewable-energy-sources/">https://green.org/energy/the-importance-of-renewable-energy-sources/</a> (Accessed: 29 March 2026).</li>
+                        <li>AEANET. (2024). <em>What Is the Importance of Renewable Energy?</em>. Available at: <a href="https://www.aeanet.org/what-is-the-importance-of-renewable-energy/">https://www.aeanet.org/what-is-the-importance-of-renewable-energy/</a> (Accessed: 29 March 2026).</li>
+                    </ul>
+            </section>
+
+            <a href="#top" class="top-btn">↑ Go to top</a>
+        </main>
+
+        <!-- Sidebar area -->
+        <aside>
+            <h3 class="h3-page-editor">Core pages developed:</h3>
+
+        <!-- Customize this to the role you undertook. Keep only the list items you were responsible to develop, delete the rest -->
+            <ul class="top-level-ul">
+                <!-- Keep only the list items you were responsible to develop, delete the rest and update the links to the corresponding markers -->
+                <li>Student 4</li>
+                <ul>
+                    <li><a href="#profile">User Profile </a></li>
+                    <li><a href="#sitemap">Sitemap</a></li>
+                    <li><a href="#content">Content</a></li>
+                </ul>
+                <li><a href="#challenge">Challenges and Lessons Learned</a></li>
+                <li><a href="#compliance">Compliance</a></li>
+                <li><a href="#group">Group Meetings and Individual Contribution Log</a></li>
+                <li><a href="#ref">References</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About Climate Action</h3>
+                <p class="footer-para">We aim to raise awareness about climate change and provide solutions for a sustainable future. Join us in protecting our planet.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html" class="textcolor">Home</a></li>
+                    <li><a href="gallery.html" class="textcolor">Gallery</a></li>
+                    <li><a href="ais.html" class="textcolor">AI Simulator</a></li>
+                    <li><a href="team.html" class="textcolor">Team</a></li>
+                    <li><a href="feedback.html" class="textcolor">Feedback</a></li>
+                    <li><a href="profile.html" class="textcolor">User Profile</a></li>
+                    <li><a href="sitemap.html" class="textcolor">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Page Editor</h3>
+                <ul>
+                    <li><a href="pageEditor_ST1.html" class="textcolor">Student 1 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST2.html" class="textcolor">Student 2 Page-Editor</a></li>
+                    <li><a href="pageEditor_ST3.html" class="textcolor">Student 3 Page-Editor</a></li>
+                    <li><a href="#" class="textcolor">Student 4 Page-Editor</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Validation Page</h3>
+                <ul>
+                    <li><a href="validation_ST1.html" class="textcolor">Student 1 Validation</a></li>
+                    <li><a href="validation_ST2.html" class="textcolor">Student 2 Validation</a></li>
+                    <li><a href="validation_ST3.html" class="textcolor">Student 3 Validation</a></li>
+                    <li><a href="validation_ST4.html" class="textcolor">Student 4 Validation</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Climate Action. All rights reserved.</p>
+        </div>
+    </footer>
+        </div>
+</body>
+</html>
